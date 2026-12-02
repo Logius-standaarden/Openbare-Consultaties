@@ -1,0 +1,2384 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.2.0">
+<style>
+.issue-label{text-transform:initial}
+.warning>p:first-child{margin-top:0}
+.warning{padding:.5em;border-left-width:.5em;border-left-style:solid}
+span.warning{padding:.1em .5em .15em}
+.issue.closed span.issue-number{text-decoration:line-through}
+.issue.closed span.issue-number::after{content:" (Closed)";font-size:smaller}
+.warning{border-color:#f11;border-color:var(--warning-border,#f11);border-width:.2em;border-style:solid;background:#fbe9e9;background:var(--warning-bg,#fbe9e9);color:#000;color:var(--text,#000)}
+.warning-title:before{content:"⚠";font-size:1.3em;float:left;padding-right:.3em;margin-top:-.3em}
+li.task-list-item{list-style:none}
+input.task-list-item-checkbox{margin:0 .35em .25em -1.6em;vertical-align:middle}
+.issue a.respec-gh-label{padding:5px;margin:0 2px 0 2px;font-size:10px;text-transform:none;text-decoration:none;font-weight:700;border-radius:4px;position:relative;bottom:2px;border:none;display:inline-block}
+</style>
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+  
+  
+<meta content="text/html; charset=utf-8" http-equiv="content-type">
+  
+  
+<link href="https://gitdocumentatie.logius.nl/publicatie/respec/style/logos/logius.ico" rel="shortcut icon" type="image/x-icon">
+  
+<title>Digikoppeling Koppelvlakstandaard Grote Berichten 3.9</title>
+  
+ 
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-.7em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+<style id="respec-nlgov">
+img.license{float:left;padding-right:5px;background:0 0}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="Dit document beschrijft de functionele specificaties voor de Digikoppeling
+koppelvlakstandaard Grote Berichten, onderdeel van Digikoppeling.">
+<style>
+.hljs,body:has(input[name=color-scheme][value=light]:checked) .hljs,head:not(:has(meta[name=color-scheme][content~=dark]))+body .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+}
+body:has(input[name=color-scheme][value=dark]:checked) .hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+
+  .sidelabel {
+    position: fixed;
+    -webkit-transform-origin: top right;
+    right: 100%;
+    top: 0;
+    -webkit-transform: rotate(-90deg);
+    padding: 4px 50px 4px 10px;
+    color: white;
+    white-space: nowrap;
+    z-index: 1;
+    background-color: #000000;
+  }
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "nl_organisationName": "Logius",
+  "nl_organisationStylesURL": "https://gitdocumentatie.logius.nl/publicatie/respec/style/",
+  "nl_organisationPublishURL": "https://gitdocumentatie.logius.nl/publicatie/",
+  "logos": [
+    {
+      "src": "https://gitdocumentatie.logius.nl/publicatie/respec/style/logos/figure-logius.svg",
+      "alt": "Logius",
+      "id": "Logius",
+      "height": 77,
+      "width": 44,
+      "url": "https://www.logius.nl/onze-dienstverlening/standaarden"
+    }
+  ],
+  "useLogo": true,
+  "fileName": "",
+  "latestVersion": [
+    "nl_organisationPublishURL",
+    "pubDomain",
+    "/",
+    "shortName",
+    "/",
+    "fileName"
+  ],
+  "thisVersion": [
+    "nl_organisationPublishURL",
+    "pubDomain",
+    "/",
+    "shortName",
+    "/",
+    "publishVersion",
+    "/",
+    "fileName"
+  ],
+  "prevVersion": [
+    "nl_organisationPublishURL",
+    "pubDomain",
+    "/",
+    "shortName",
+    "/",
+    "previousPublishVersion",
+    "/",
+    "fileName"
+  ],
+  "addSectionLinks": true,
+  "localizationStrings": {
+    "en": {
+      "wv": "Draft",
+      "cv": "Consultation version",
+      "vv": "Proposed version",
+      "def": "Definitive version",
+      "basis": "Document",
+      "eo": "Outdated version",
+      "tg": "Rescinded version",
+      "no": "Norm",
+      "st": "Standard",
+      "im": "Information model",
+      "pr": "Guideline",
+      "hr": "Guide",
+      "wa": "Proposed recommendation",
+      "al": "General",
+      "bd": "Governance documentation",
+      "bp": "Best practice"
+    },
+    "nl": {
+      "wv": "Werkversie",
+      "cv": "Consultatieversie",
+      "vv": "Versie ter vaststelling",
+      "def": "Vastgestelde versie",
+      "basis": "Document",
+      "eo": "Verouderde versie",
+      "tg": "Teruggetrokken versie",
+      "no": "Norm",
+      "st": "Standaard",
+      "im": "Informatiemodel",
+      "pr": "Praktijkrichtlijn",
+      "hr": "Handreiking",
+      "wa": "Werkafspraak",
+      "al": "Algemeen",
+      "bd": "Beheerdocumentatie",
+      "bp": "Best practice"
+    }
+  },
+  "sotdText": {
+    "nl": {
+      "sotd": "Status van dit document",
+      "def": "Dit is de definitieve versie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",
+      "wv": "Dit is een werkversie die op elk moment kan worden gewijzigd, verwijderd of vervangen door andere documenten. Het is geen door het TO goedgekeurde consultatieversie.",
+      "cv": "Dit is een door het TO goedgekeurde consultatieversie. Commentaar over dit document kan gestuurd worden naar digikoppeling@logius.nl",
+      "vv": "Dit is een definitief concept van de nieuwe versie van dit document. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",
+      "basis": "Dit is een document zonder officiële status."
+    },
+    "en": {
+      "sotd": "Status of This Document",
+      "def": "This is the definitive version of this document. Edits resulting from consultations have been applied.",
+      "wv": "This is a draft that could be altered, removed or replaced by other documents. It is not a recommendation approved by TO.",
+      "cv": "This is a proposed recommendation approved by TO. Comments regarding this document may be sent to digikoppeling@logius.nl",
+      "vv": "This is the definitive concept of this document. Edits resulting from consultations have been applied.",
+      "basis": "This document has no official standing."
+    }
+  },
+  "labelColor": {
+    "def": "#154273",
+    "wv": "#39870c",
+    "cv": "#000000",
+    "vv": "#000000"
+  },
+  "useLabel": true,
+  "licenses": {
+    "cc0": {
+      "name": "Creative Commons 0 Public Domain Dedication",
+      "short": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-zero.svg"
+    },
+    "cc-by": {
+      "name": "Creative Commons Attribution 4.0 International Public License",
+      "short": "CC-BY",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by.svg"
+    },
+    "cc-by-nd": {
+      "name": "Creative Commons Naamsvermelding-GeenAfgeleideWerken 4.0 Internationaal",
+      "short": "CC-BY-ND",
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.nl",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by-nd.svg"
+    }
+  },
+  "license": "cc-by",
+  "localBiblio": {
+    "ADR": {
+      "authors": [
+        "Jasper Roes",
+        "Joost Farla"
+      ],
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/adr/",
+      "publisher": "Logius",
+      "title": "API Design Rules"
+    },
+    "ADR1": {
+      "authors": [
+        "Jasper Roes",
+        "Joost Farla"
+      ],
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/adr/1.0",
+      "publisher": "Logius",
+      "title": "API Design Rules"
+    },
+    "ADR-ext": {
+      "authors": [
+        "Jasper Roes",
+        "Linda van den Brink"
+      ],
+      "date": "Januari 2020",
+      "href": "https://docs.geostandaarden.nl/api/API-Strategie-ext",
+      "publisher": "Geonovum/Kennisplatform APi's",
+      "title": "API Designrules Extensions (Nederlandse API Strategie IIb)"
+    },
+    "Algemene Voorwaarden Logius": {
+      "date": "12 juni, 2018",
+      "href": "https://www.logius.nl/onze-organisatie/zakendoen-met-logius/voorwaarden/algemene-voorwaarden-logius",
+      "publisher": "Logius",
+      "title": "Algemene voorwaarden Logius"
+    },
+    "AuthZEN": {
+      "date": "September 6, 2024 ",
+      "href": "https://openid.net/specs/authorization-api-1_0-01.html",
+      "publisher": "OpenID",
+      "title": "Authorization API 1.0 – draft 01"
+    },
+    "AVG": {
+      "date": "April 27, 2016",
+      "href": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX%3A32016R0679",
+      "publisher": "Verordening (EU) 2016/679 van het Europees Parlement",
+      "title": "Algemene Verordening Gegevensbescherming"
+    },
+    "BCP195": {
+      "authors": [
+        "Y. Sheffer",
+        "R. Holz",
+        "P. Saint-Andre"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/bcp195",
+      "publisher": "IETF",
+      "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)"
+    },
+    "DK-beveiliging": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/beveilig/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Beveiligingsstandaarden en voorschriften",
+      "id": "dk-beveiliging"
+    },
+    "CloudEvents": {
+      "date": "May 2011",
+      "href": "https://github.com/cloudevents/spec/blob/v1.0.1/spec.md",
+      "publisher": "CNCF Serverless Working Group",
+      "title": "CloudEvents - Version 1.0.1"
+    },
+    "NLgov.CloudEvents": {
+      "authors": [
+        "Werkgroep Berichtenstandaard (Project Notificatieservices)"
+      ],
+      "href": "https://gitdocumentatie.logius.nl/publicatie/notificatieservices/cloudevents-nl/",
+      "publisher": "Logius",
+      "title": "NLgov profile for CloudEvents"
+    },
+    "DK-CV": {
+      "href": "https://gitlab.com/logius/digikoppeling-compliance",
+      "publisher": "Logius",
+      "title": "Digikoppeling Compliance Voorziening"
+    },
+    "DK-Portaal": {
+      "href": "https://oinregister.logius.nl/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Portaal"
+    },
+    "DK-WUS-voorbeeld": {
+      "href": "https://www.logius.nl/sites/default/files/public/bestanden/diensten/DigiKoppeling/Overig/Digikoppeling-Koppelvlakstandaard-WUS-Voorbeeldberichten.zip",
+      "publisher": "Logius",
+      "title": "Set voorbeeldberichten (zip)"
+    },
+    "Deployment Guide 1.1": {
+      "authors": [
+        "Pete Wenzel",
+        "Jacques Durand"
+      ],
+      "date": "June 2005",
+      "href": "http://www.oasis-open.org/apps/org/workgroup/ebxml-iic-deployment-profile-template-intro-100406.doc",
+      "publisher": "OASIS",
+      "title": "Deployment Profile Template For OASIS ebXML Message Service 2.0"
+    },
+    "DK": {
+      "href": "https://www.logius.nl/domeinen/gegevensuitwisseling/digikoppeling",
+      "publisher": "Logius",
+      "title": "Logius | Digikoppeling"
+    },
+    "DK-Doc": {
+      "href": "https://www.logius.nl/domeinen/gegevensuitwisseling/digikoppeling/documentatie",
+      "publisher": "Logius",
+      "title": "Digikoppeling documentatie"
+    },
+    "DK-Beheermodel": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/beheer/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Beheermodel",
+      "id": "dk-beheermodel"
+    },
+    "DK-BPebMS": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/bpebms/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Best Practices ebMS2"
+    },
+    "DK-BPGB": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/bpgb/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Best Practices Grote Berichten"
+    },
+    "DK-BPWUS": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/bpwus/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Best Practices WUS"
+    },
+    "DK-Beveiliging": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/beveilig/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Beveiligingsstandaarden en voorschriften"
+    },
+    "DK-gbachtcert": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/ebms/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Koppelvlakstandaard ebMS2"
+    },
+    "DK-ebMS": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/ebms/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Koppelvlakstandaard ebMS2"
+    },
+    "DK-GB": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/gb/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Koppelvlakstandaard Grote Berichten"
+    },
+    "DK-WUS": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/wus/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Koppelvlakstandaard WUS"
+    },
+    "DK-RESTAPI": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/restapi/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Koppelvlakstandaard REST-API"
+    },
+    "DK-Architectuur": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/architectuur/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Architectuur"
+    },
+    "DK-IDAuth": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/idauth/",
+      "publisher": "Logius",
+      "title": "Digikoppeling Identificatie en Authenticatie"
+    },
+    "DK-WI": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/dk/watisdk/",
+      "publisher": "Logius",
+      "title": "Wat is Digikoppeling?"
+    },
+    "BOMOSFundament": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/bomos/fundament/",
+      "date": "2 november 2023",
+      "publisher": "Logius",
+      "title": "BOMOS, het fundament"
+    },
+    "BOMOSVerdieping": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/bomos/verdieping/",
+      "date": "2 november 2023",
+      "publisher": "Logius",
+      "title": "BOMOS, de verdieping"
+    },
+    "ebCPP": {
+      "authors": [
+        "Oasis"
+      ],
+      "date": "September 2002",
+      "href": "http://www.ebxml.org/specs/ebcpp-2.0.pdf",
+      "publisher": "Oasis",
+      "title": "Collaboration-Protocol Profile and Agreement Specification Version 2.0"
+    },
+    "ebMS3": {
+      "authors": [
+        "Ian Jones",
+        "Pete Wenzel"
+      ],
+      "date": "October 2007",
+      "href": "https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/core/os/ebms_core-3.0-spec-os.html",
+      "publisher": "Oasis",
+      "title": "Collaboration-Protocol Profile and Agreement Specification Version 2.0"
+    },
+    "eDelivery API4IPS": {
+      "authors": [
+        "J. Dimitriou, V. Veduta, B. Dumitriu"
+      ],
+      "date": "September 8, 2022",
+      "href": "https://ec.europa.eu/digital-building-blocks/wikis/display/EDELCOMMUNITY/Project+deliverables",
+      "publisher": "OpenID foundation",
+      "title": "(ISA2).(eDelivery).(Piloting a REST API extension of CEF eDelivery).(ISA² IPS REST API Profile).(v1.0).pdf"
+    },
+    "folmer2011": {
+      "href": "https://research.utwente.nl/en/publications/management-and-development-model-for-open-standards-bomos-version",
+      "title": "Management and Development Model for Open Standards (BOMOS) version 2",
+      "keywords": "IR-76837",
+      "authors": [
+        "ErwinFolmer",
+        "Matthijs Punter"
+      ],
+      "date": "2011",
+      "language": "English",
+      "publisher": "Programmabureau NOiV"
+    },
+    "folmer2012": {
+      "href": "https://research.utwente.nl/en/publications/quality-of-semantic-standards",
+      "title": "Quality of Semantic Standards",
+      "authors": [
+        "Erwin Folmer"
+      ],
+      "date": "2012",
+      "publisher": "Universiteit Twente"
+    },
+    "DK-Gebruiksvoorwaarden": {
+      "date": "Januari 1, 2021",
+      "href": "https://www.logius.nl/domeinen/gegevensuitwisseling/digikoppeling/documentatie/gebruiksvoorwaarden-digikoppeling",
+      "publisher": "Logius",
+      "title": "Gebruiksvoorwaarden Digikoppeling"
+    },
+    "ADR-GEO": {
+      "authors": [
+        "L. van den Brink, P. Bresters, P. van Genuchten, G. Mathijssen, M. Strijker"
+      ],
+      "date": "March 07, 2024",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/mod-geo/",
+      "publisher": "Geonovum",
+      "title": "API Design Rules Module: Geospatial"
+    },
+    "HTTPS-factsheet NCSC": {
+      "date": "November 2014",
+      "href": "https://www.ncsc.nl/documenten/factsheets/2019/juni/01/factsheet-https-kan-een-stuk-veiliger",
+      "publisher": "NCSC",
+      "title": "Factsheet HTTPS kan een stuk veiliger"
+    },
+    "iGOV.OpenID": {
+      "authors": [
+        "M. Varley, P. Grassi"
+      ],
+      "date": "October 5, 2018",
+      "href": "https://openid.net/specs/openid-igov-openid-connect-1_0.html",
+      "publisher": "OpenID foundation",
+      "title": "International Government Assurance Profile (iGov) for OpenID Connect 1.0 - draft 3"
+    },
+    "NLgov.OpenID": {
+      "authors": [
+        "Remco Schaar, Frank van Es, Joris Joosten, Jan Geert Koops"
+      ],
+      "date": "September 18, 2023",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/oidc/",
+      "publisher": "Logius",
+      "title": "NLgov Assurance profile for OpenID Connect 1.0"
+    },
+    "Introspection": {
+      "authors": [
+        "J. Richer"
+      ],
+      "date": "October 2015",
+      "href": "https://tools.ietf.org/html/rfc7662",
+      "publisher": "IETF",
+      "title": "OAuth 2.0 Token Introspection"
+    },
+    "JWA": {
+      "authors": [
+        "M. Jones"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/rfc7518",
+      "publisher": "IETF",
+      "title": "JSON Web Algorithms (JWA)"
+    },
+    "JWE": {
+      "authors": [
+        "M. Jones, J. Hildebrand"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/rfc7516",
+      "publisher": "IETF",
+      "title": "JSON Web Encryption (JWE)"
+    },
+    "JWK": {
+      "authors": [
+        "M. Jones"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/rfc7517",
+      "publisher": "IETF",
+      "title": "JSON Web Key (JWK))"
+    },
+    "JWS": {
+      "authors": [
+        "M. Jones, J. Bradley, N. Sakimura"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/rfc7515",
+      "publisher": "IETF",
+      "title": "JSON Web Signature (JWS)"
+    },
+    "JWT": {
+      "authors": [
+        "M. Jones, J. Bradley, N. Sakimura"
+      ],
+      "date": "May 2015",
+      "href": "https://tools.ietf.org/html/rfc7519",
+      "publisher": "IETF",
+      "title": "JSON Web Token (JWT)"
+    },
+    "NCSC 2021": {
+      "date": "January 2021",
+      "href": "https://www.ncsc.nl/documenten/publicaties/2021/januari/19/ict-beveiligingsrichtlijnen-voor-transport-layer-security-2.1",
+      "publisher": "NCSC",
+      "title": "ICT-beveiligingsrichtlijnen voor Transport Layer Security (TLS) v2.1"
+    },
+    "NCSC 2025": {
+      "date": "June 2025",
+      "href": "https://www.ncsc.nl/wat-kun-je-zelf-doen/documenten/publicaties/2025/juni/01/ict-beveiligingsrichtlijnen-voor-transport-layer-security-2025-05",
+      "publisher": "NCSC",
+      "title": "Transport Layer Security (TLS) richtlijnen 2025-05"
+    },
+    "NEN3610": {
+      "date": "Maart 2011",
+      "href": "https://www.nen.nl/nen-3610-2011-a1-2016-nl-217738",
+      "publisher": "Nederlands Normalisatie-instituut",
+      "title": "Basismodel Geo-informatie - Termen, definities, relaties en algemene regels voor de uitwisseling van informatie over aan de aarde gerelateerde ruimtelijke objecten"
+    },
+    "no-Reliable-messaging": {
+      "authors": [
+        "Marc de Graauw"
+      ],
+      "date": "June 18, 2010",
+      "href": "https://www.infoq.com/articles/no-reliable-messaging/",
+      "publisher": "infoQ",
+      "title": "Nobody Needs Reliable Messaging"
+    },
+    "OAuth2": {
+      "authors": [
+        "D. Hardt"
+      ],
+      "date": "October 2012",
+      "href": "https://tools.ietf.org/html/rfc6749",
+      "publisher": "The Internet Engineering Task Force",
+      "title": "The OAuth 2.0 Authorization Framework"
+    },
+    "OpenID.Core": {
+      "authors": [
+        "N. Sakimura, J. Bradley, M. Jones, B. de Medeiros, C. Mortimore"
+      ],
+      "date": "November 8, 2014",
+      "href": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "publisher": "OpenID foundation",
+      "title": "OpenID Connect Core 1.0"
+    },
+    "OpenID.Discovery": {
+      "authors": [
+        "N. Sakimura, J. Bradley, M. Jones, E. Jay"
+      ],
+      "date": "November 8, 2014",
+      "href": "https://openid.net/specs/openid-connect-discovery-1_0.html",
+      "publisher": "OpenID foundation",
+      "title": "OpenID Connect Discovery 1.0"
+    },
+    "Pas-toe-of-leg-uit": {
+      "href": "https://www.forumstandaardisatie.nl/open-standaarden/verplicht",
+      "publisher": "Forum Standaardisatie",
+      "title": "Lijst Verplichte standaarden"
+    },
+    "PKIO-PvE": {
+      "href": "https://cp.pkioverheid.nl/",
+      "publisher": "Logius",
+      "title": "Certificate Policy/Programme of Requirements PKIoverheid",
+      "id": "pkio-pve"
+    },
+    "PKI-CA": {
+      "href": "https://www.logius.nl/domeinen/toegang/aansluiten-als-trust-service-provider",
+      "publisher": "Logius",
+      "title": "Aansluiten als Trust Service Provider",
+      "id": "pki-ca"
+    },
+    "PKIoverheid": {
+      "href": "https://www.logius.nl/domeinen/toegang/pkioverheid",
+      "publisher": "Logius",
+      "title": "PKIoverheid"
+    },
+    "PKIO-Cert": {
+      "href": "https://cert.pkioverheid.nl/",
+      "publisher": "Logius",
+      "title": "Overzicht PKIoverheid certificaten",
+      "id": "pkio-cert"
+    },
+    "SemVer": {
+      "authors": [
+        "T. Preston-Werner"
+      ],
+      "date": "June 2013",
+      "href": "https://semver.org",
+      "title": "Semantic Versioning 2.0.0"
+    },
+    "ADR-TS": {
+      "date": "March 07, 2024",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/mod-ts/",
+      "publisher": "Kennisplatform API's",
+      "title": "API Design Rules Module: Transport Security"
+    },
+    "UMMR10": {
+      "date": "2001",
+      "href": "https://unece.org/DAM/cefact/umm/UMM_Revision_10_2001.zip",
+      "publisher": "UN/CEFACT",
+      "title": "UMM Revision 10"
+    },
+    "UMMUG": {
+      "date": "2003",
+      "href": "https://www.unece.org/fileadmin/DAM/cefact/umm/UMM_userguide_220606.pdf",
+      "publisher": "UN/CEFACT",
+      "title": "UN/CEFACT Modeling Methodology (UMM) User Guide"
+    },
+    "UUID": {
+      "authors": [
+        "P. Leach",
+        "M. Mealling",
+        "R. Salz"
+      ],
+      "date": "July 2005",
+      "href": "https://tools.ietf.org/html/rfc4122",
+      "publisher": "The Internet Engineering Task Force",
+      "title": "A Universally Unique IDentifier (UUID) URN Namespace"
+    },
+    "DK-Voorwaarden": {
+      "date": "Januari 1, 2021",
+      "href": "https://www.logius.nl/domeinen/gegevensuitwisseling/digikoppeling/documentatie/voorwaarden-digikoppeling",
+      "publisher": "Logius",
+      "title": "Voorwaarden Digikoppeling"
+    },
+    "X520": {
+      "href": "https://www.iso.org/standard/43796.html",
+      "publisher": "ISO",
+      "title": "ITU-T Recommendation X.520 (2001) ISO/IEC 9594-6"
+    },
+    "ADR-Validator": {
+      "href": "https://gitlab.com/commonground/don/adr-validator/-/tree/v0.5.0/pkg/rulesets",
+      "title": "Technical ADR Validation rule testset 0.5.0",
+      "authors": [
+        "H. Stijns"
+      ],
+      "publisher": "Geonovum",
+      "date": "November 2023"
+    },
+    "JRC117836": {
+      "href": "https://op.europa.eu/en/publication-detail/-/publication/6521f427-01df-11ea-8c1f-01aa75ed71a1",
+      "title": "The Relationship Between Open Source Software and Standard Setting",
+      "authors": [
+        "Knut Blind",
+        "Mirko Böhm"
+      ],
+      "editors": [
+        "Nikolaus Thumm"
+      ],
+      "publisher": "Joint Research Center",
+      "id": "JRC117836",
+      "date": "2019"
+    },
+    "Krechmer2002": {
+      "href": "https://www.isology.com/pdf/cathedrals.pdf",
+      "title": "Cathedrals, Libraries and Bazaars",
+      "authors": [
+        "Ken Krechmer"
+      ],
+      "publisher": "Association of Computing Machinery (ACM)",
+      "date": "March 2002"
+    },
+    "FSC-Core": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/fsc/core/2.0.0/",
+      "title": "FSC - Core",
+      "authors": [
+        "Eelco Hotting",
+        "Ronald Koster",
+        "Henk van Maanen",
+        "Niels Dequeker",
+        "Edward van Gelderen",
+        "Pim Gaemers"
+      ],
+      "publisher": "Logius"
+    },
+    "FSC-Logging": {
+      "href": "https://gitdocumentatie.logius.nl/publicatie/fsc/logging/1.1.0/",
+      "title": "FSC - Logging",
+      "authors": [
+        "Eelco Hotting",
+        "Ronald Koster",
+        "Henk van Maanen",
+        "Niels Dequeker",
+        "Edward van Gelderen",
+        "Pim Gaemers"
+      ],
+      "publisher": "Logius"
+    },
+    "HEART.OAuth2": {
+      "authors": [
+        "J. Richer"
+      ],
+      "date": "April 25, 2017",
+      "href": "https://openid.net/specs/openid-heart-oauth2-1_0.html",
+      "publisher": "OpenID foundation",
+      "title": "Health Relationship Trust Profile for OAuth 2.0"
+    },
+    "JWS.JWE.Algs": {
+      "authors": [
+        "Jim Schaad, Jeff Hodges, Joe Hildebrand, Sean Turner"
+      ],
+      "href": "https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms",
+      "publisher": "IANA",
+      "title": "IANA JSON Web Signatures and Encryption Algorithms registry"
+    },
+    "I-D.ietf-oauth-pop-architecture": {
+      "authors": [
+        "P. Hunt, J. Richer, W. Mills, P. Mishra, H. Tschofenig"
+      ],
+      "date": "July 8, 2016",
+      "href": "https://tools.ietf.org/html/draft-ietf-oauth-pop-architecture-08",
+      "publisher": "IETF",
+      "title": "OAuth 2.0 Proof-of-Possession (PoP) Security Architecture"
+    },
+    "iGOV.OAuth2": {
+      "authors": [
+        "J. Richer, M. Varley, P. Grassi"
+      ],
+      "date": "October 5, 2018",
+      "href": "https://openid.net/specs/openid-igov-oauth2-1_0-03.html",
+      "publisher": "OpenID foundation",
+      "title": "International Government Assurance Profile (iGov) for OAuth 2.0"
+    },
+    "NLgov.OAuth2": {
+      "authors": [
+        "Jaron Azaria",
+        "Martin Borgman",
+        "Marc Fleischeuers",
+        "Peter Haasnoot",
+        "Leon van der Ree",
+        "Bob te Riele",
+        "Remco Schaar",
+        "Frank Terpstra",
+        "Jan Jaap Zoutendijk"
+      ],
+      "date": "December 3, 2024",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/api/oauth/",
+      "publisher": "Logius",
+      "title": "NLgov Assurance profile for OAuth 2.0"
+    },
+    "ietf-oauth-v2-1-10-refresh-token-grant": {
+      "authors": [
+        "Dick Hardt, Aaron Parecki, Torsten Lodderstedt"
+      ],
+      "date": "January 9, 2024",
+      "href": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-10#name-refresh-token-grant",
+      "publisher": "IETF",
+      "title": "The OAuth 2.1 Authorization Framework: Refresh Token Grant"
+    },
+    "OpenID.FAPI2.0": {
+      "authors": [
+        "D. Fett, D. Tonge, J. Heenan"
+      ],
+      "date": "February 22, 2025",
+      "href": "https://openid.net/specs/fapi-security-profile-2_0-final.html",
+      "publisher": "OpenID foundation",
+      "title": "FAPI 2.0 Security Profile"
+    },
+    "logboek-extensie-guideline": {
+      "authors": [
+        "Nil Barua",
+        "Tim van der Lippe"
+      ],
+      "date": "April 9, 2026",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/logboek/logboek-extensie-template/",
+      "publisher": "Logius",
+      "title": "Logboek Dataverwerkingen Extensie Guidelines"
+    },
+    "logboek dataverwerkingen": {
+      "authors": [
+        "Eelco Hotting",
+        "Vedran Bilanovic"
+      ],
+      "date": "April 9, 2026",
+      "href": "https://gitdocumentatie.logius.nl/publicatie/logboek/dataverwerkingen/",
+      "publisher": "Logius",
+      "title": "Logboek Dataverwerkingen"
+    }
+  },
+  "authors": [
+    {
+      "name": "Pieter Hering",
+      "company": "Logius",
+      "url": "https://logius.nl"
+    }
+  ],
+  "editors": [
+    {
+      "name": "Peter Haasnoot",
+      "url": "https://logius.nl"
+    },
+    {
+      "name": "Alexander Green",
+      "url": "https://logius.nl"
+    }
+  ],
+  "github": "https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB",
+  "previousPublishDate": "2022-04-11",
+  "previousPublishVersion": "3.8.1",
+  "pubDomain": "dk",
+  "pubSubDomain": "gb",
+  "publishDate": "2026-12-10",
+  "publishVersion": "3.9",
+  "shortName": "gb",
+  "specStatus": "cv",
+  "specType": "ST",
+  "postProcess": [
+    null,
+    null,
+    null
+  ],
+  "preProcess": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "emailForConsultation": "digikoppeling@logius.nl",
+  "technischOverleg": "Digikoppeling"
+}</script>
+<link rel="stylesheet" href="https://gitdocumentatie.logius.nl/publicatie/respec/style/base.css"></head>
+ <body class="h-entry"><div class="head">
+    <a class="logo" href="https://www.logius.nl/onze-dienstverlening/standaarden"><img alt="Logius" height="77" id="Logius" src="https://gitdocumentatie.logius.nl/publicatie/respec/style/logos/figure-logius.svg" width="44">
+  </a> <h1 id="title" class="title">Digikoppeling Koppelvlakstandaard Grote Berichten 3.9</h1>
+    
+    <h2>
+      Logius Standaard<br>
+      Consultatieversie
+      <time class="dt-published" datetime="2026-12-10">10 december 2026</time>
+    </h2>
+    <dl>
+      <dt>Deze versie:</dt><dd class="status">
+              <a class="u-url status" href="https://gitdocumentatie.logius.nl/publicatie/dk/gb/3.9/">https://gitdocumentatie.logius.nl/publicatie/dk/gb/3.9/</a>
+            </dd>
+      <dt>Laatst gepubliceerde versie:</dt><dd>
+              <a href="https://gitdocumentatie.logius.nl/publicatie/dk/gb/">https://gitdocumentatie.logius.nl/publicatie/dk/gb/</a>
+            </dd>
+      <dt>Laatste werkversie:</dt><dd><a href="https://logius-standaarden.github.io/Digikoppeling-Koppelvlakstandaard-GB/">https://logius-standaarden.github.io/Digikoppeling-Koppelvlakstandaard-GB/</a></dd>
+      
+      
+      
+      <dt>Vorige versie:</dt><dd><a href="https://gitdocumentatie.logius.nl/publicatie/dk/gb/3.8.1/">https://gitdocumentatie.logius.nl/publicatie/dk/gb/3.8.1/</a></dd>
+      
+      <dt>Redacteurs:</dt>
+      <dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://logius.nl">Peter Haasnoot</a>
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://logius.nl">Alexander Green</a>
+  </dd>
+      
+      <dt>Auteur:</dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://logius.nl">Pieter Hering</a> (<span class="p-org org h-org">Logius</span>)
+  </dd>
+      <dt>Doe mee:</dt><dd>
+    <a href="https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/">GitHub Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB</a>
+  </dd><dd>
+    <a href="https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/issues/">All issues</a>
+  </dd><dd>
+    <a href="https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/issues/new/choose">Dien een melding in</a>
+  </dd><dd>
+    <a href="https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/commits/">Revisiehistorie</a>
+  </dd><dd>
+    <a href="https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/pulls/">Pull requests</a>
+  </dd>
+    </dl>
+    
+    
+    <p>
+          Dit document is ook beschikbaar in dit niet-normatieve formaat:
+          <a rel="alternate" href="dk-gb-3.9.pdf">PDF</a>
+        </p>
+    <p class="copyright">
+            Dit document valt onder de volgende licentie: 
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode" class="subfoot"><img class="license" src="https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by.svg" alt="Logo Creative Commons Attribution 4.0 International Public License"><br> Creative Commons Attribution 4.0 International Public License</a>
+          </p>
+    <hr title="Separator for header">
+  </div><section id="sotd" class="introductory"><h2>Status van dit document</h2><p>Dit is een door het TO goedgekeurde consultatieversie. Commentaar over dit document kan gestuurd worden naar digikoppeling@logius.nl</p></section><nav id="toc"><h2 class="introductory" id="inhoudsopgave">Inhoudsopgave</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#sotd">Status van dit document</a></li><li class="tocline"><a class="tocxref" href="#conformance">Conformiteit</a></li><li class="tocline"><a class="tocxref" href="#abstract">Samenvatting</a></li><li class="tocline"><a class="tocxref" href="#documentbeheer">Documentbeheer</a></li><li class="tocline"><a class="tocxref" href="#colofon">Colofon</a></li><li class="tocline"><a class="tocxref" href="#inleiding"><bdi class="secno">1. </bdi>Inleiding</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#doel-en-doelgroep"><bdi class="secno">1.1 </bdi>Doel en doelgroep</a></li><li class="tocline"><a class="tocxref" href="#opbouw-digikoppeling-documentatie"><bdi class="secno">1.2 </bdi>Opbouw Digikoppeling documentatie</a></li><li class="tocline"><a class="tocxref" href="#doel-en-scope-van-digikoppeling"><bdi class="secno">1.3 </bdi>Doel en scope van Digikoppeling</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#leidend-principe"><bdi class="secno">1.3.1 </bdi>Leidend principe</a></li></ol></li><li class="tocline"><a class="tocxref" href="#koppelvlak-koppelvlakstandaard"><bdi class="secno">1.4 </bdi>Koppelvlak &amp; koppelvlakstandaard</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#specificatie-van-de-koppelvlakstandaard"><bdi class="secno">1.4.1 </bdi>Specificatie van de koppelvlakstandaard</a></li></ol></li><li class="tocline"><a class="tocxref" href="#opbouw-van-dit-document"><bdi class="secno">1.5 </bdi>Opbouw van dit document</a></li></ol></li><li class="tocline"><a class="tocxref" href="#koppelvlakstandaard-grote-berichten"><bdi class="secno">2. </bdi>Koppelvlakstandaard Grote Berichten</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#inleiding-0"><bdi class="secno">2.1 </bdi>Inleiding</a></li><li class="tocline"><a class="tocxref" href="#verzenden-van-grote-berichten"><bdi class="secno">2.2 </bdi>Verzenden van Grote Berichten</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#pull-principe"><bdi class="secno">2.2.1 </bdi>Pull Principe</a></li><li class="tocline"><a class="tocxref" href="#push-principe"><bdi class="secno">2.2.2 </bdi>Push Principe</a></li><li class="tocline"><a class="tocxref" href="#poll-principe"><bdi class="secno">2.2.3 </bdi>Poll Principe</a></li></ol></li><li class="tocline"><a class="tocxref" href="#gebruiksvoorwaarden"><bdi class="secno">2.3 </bdi>Gebruiksvoorwaarden</a></li></ol></li><li class="tocline"><a class="tocxref" href="#metadata"><bdi class="secno">3. </bdi>Metadata</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#functionele-beschrijving"><bdi class="secno">3.1 </bdi>Functionele beschrijving</a></li><li class="tocline"><a class="tocxref" href="#opbouw-en-structuur-xml-schema-definities"><bdi class="secno">3.2 </bdi>Opbouw en structuur XML Schema definities</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#pull-schema"><bdi class="secno">3.2.1 </bdi>PULL Schema</a></li><li class="tocline"><a class="tocxref" href="#push-schema"><bdi class="secno">3.2.2 </bdi>PUSH Schema</a></li><li class="tocline"><a class="tocxref" href="#push-response-bericht-statuscodes"><bdi class="secno">3.2.3 </bdi>PUSH response bericht statuscodes</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#bestandsoverdracht"><bdi class="secno">4. </bdi>Bestandsoverdracht</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#functionaliteit"><bdi class="secno">4.1 </bdi>Functionaliteit</a></li><li class="tocline"><a class="tocxref" href="#beveiliging"><bdi class="secno">4.2 </bdi>Beveiliging</a></li><li class="tocline"><a class="tocxref" href="#betrouwbaarheid"><bdi class="secno">4.3 </bdi>Betrouwbaarheid</a></li></ol></li><li class="tocline"><a class="tocxref" href="#grote-berichten-bijlagen"><bdi class="secno">5. </bdi>Grote berichten bijlagen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#xsd-voor-dk-gb-pull-principe"><bdi class="secno">5.1 </bdi>XSD voor DK GB PULL principe</a></li><li class="tocline"><a class="tocxref" href="#xml-voorbeeld-pull-bericht"><bdi class="secno">5.2 </bdi>XML Voorbeeld PULL Bericht</a></li><li class="tocline"><a class="tocxref" href="#xsd-voor-dk-gb-push-principe"><bdi class="secno">5.3 </bdi>XSD voor DK GB PUSH principe</a></li><li class="tocline"><a class="tocxref" href="#xml-voorbeeld-push-bericht"><bdi class="secno">5.4 </bdi>XML Voorbeeld PUSH Bericht</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#data-reference-request-bericht-1-push"><bdi class="secno">5.4.1 </bdi>Data-reference-request bericht 1 (PUSH)</a></li><li class="tocline"><a class="tocxref" href="#data-reference-response-bericht-1-push"><bdi class="secno">5.4.2 </bdi>Data-reference-response bericht 1 (PUSH)</a></li><li class="tocline"><a class="tocxref" href="#data-reference-request-bericht-2-push"><bdi class="secno">5.4.3 </bdi>Data-reference-request bericht 2 (PUSH)</a></li><li class="tocline"><a class="tocxref" href="#data-reference-response-bericht-2-push"><bdi class="secno">5.4.4 </bdi>Data-reference-response bericht 2 (PUSH)</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#tof"><bdi class="secno">6. </bdi>Lijst met figuren</a></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>Referenties</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normatieve-referenties"><bdi class="secno">A.1 </bdi>Normatieve referenties</a></li><li class="tocline"><a class="tocxref" href="#informatieve-referenties"><bdi class="secno">A.2 </bdi>Informatieve referenties</a></li></ol></li></ol></nav><section id="conformance" class="introductory"><div class="header-wrapper"><h2 id="conformiteit">Conformiteit</h2><a class="self-link" href="#conformance" aria-label="Permalink for this Section"></a></div><p>Naast onderdelen die als niet-normatief gemarkeerd zijn, zijn ook alle diagrammen, voorbeelden, en noten in dit document niet-normatief. Verder is alles in dit document normatief.</p><p>
+        De trefwoorden <em class="rfc2119">MAG</em>, <em class="rfc2119">MOET</em>, <em class="rfc2119">MOETEN</em> en <em class="rfc2119">MOGEN</em> in dit
+        document moeten worden geïnterpreteerd als in
+        <a href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
+        als, en alleen als deze in hoofdletters zijn weergegeven, zoals hier
+        getoond.
+      </p>
+  </section>
+  <section id="abstract" class="introductory"><h2>Samenvatting</h2><p>Dit document beschrijft de functionele specificaties voor de Digikoppeling
+koppelvlakstandaard Grote Berichten, onderdeel van Digikoppeling.</p>
+
+<p>Het document is bestemd voor architecten en ontwikkelaars die op basis van
+Digikoppeling Grote Berichten gegevens willen uitwisselen. Zie onderstaande
+tabel bij welke taken dit document ondersteunt. Alle webservices die op Grote
+Berichten gebaseerd zijn, moeten conformeren aan de koppelvlakstandaard Grote
+Berichten. Deze wordt tot in detail in dit document gespecificeerd. Het doel van
+dit document is ontwikkelaars te informeren wat deze koppelvlakstandaard nu
+precies inhoudt en waar zij zich aan moeten conformeren. Het gaat hierbij om
+zowel (service) aanbieders als (service) afnemers.</p></section>
+  
+  <section class="introductory" id="documentbeheer"><div class="header-wrapper"><h2 id="documentbeheer-0">Documentbeheer</h2><a class="self-link" href="#documentbeheer" aria-label="Permalink for this Section"></a></div>
+<table>
+<thead>
+<tr>
+<th>Datum</th>
+<th>Versie</th>
+<th>Auteur</th>
+<th>Opmerkingen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>04/04/2016</td>
+<td>3.4</td>
+<td>Logius</td>
+<td>Referenties naar Beveiligingsvoorschriften aangepast naar nieuwe Document Digikoppeling beveiligingsvoorschrift type wsa:TO gecorrigeerd Bijlagen met voorbeelden verwijderd</td>
+</tr>
+<tr>
+<td>01/10/2017</td>
+<td>3.5</td>
+<td>Logius</td>
+<td>Verwijzingen naar WS-RM verwijderd</td>
+</tr>
+<tr>
+<td>23/08/2018</td>
+<td>3.6</td>
+<td>Logius</td>
+<td>RFC 2018-01 OIN in WSA:to/from</td>
+</tr>
+<tr>
+<td>23/10/2018</td>
+<td>3.7</td>
+<td>Logius</td>
+<td>Verscherpingen n.a.v. onderzoek interop problemen.</td>
+</tr>
+<tr>
+<td>06/10/2020</td>
+<td>3.8</td>
+<td>Logius</td>
+<td>RFC 2020-2, RFC 2020-3</td>
+</tr>
+<tr>
+<td>11/04/2022</td>
+<td>3.8.1</td>
+<td>Logius</td>
+<td>Vermelding REST-API koppelvlak</td>
+</tr>
+<tr>
+<td>09/09/2026</td>
+<td>3.9</td>
+<td>Logius</td>
+<td>Introductie POLL principe</td>
+</tr>
+</tbody></table>
+</section>
+  <section class="introductory" id="colofon"><div class="header-wrapper"><h2 id="colofon-0">Colofon</h2><a class="self-link" href="#colofon" aria-label="Permalink for this Section"></a></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logius Servicecentrum:</td>
+<td>Postbus 96810 <br>2509 JE Den Haag<br>tel. 0900 555 4555 (10 ct p/m)<br>email <a href="mailto:servicecentrum@logius.nl">servicecentrum@logius.nl</a></td>
+</tr>
+</tbody></table>
+</section>
+  <section id="inleiding"><div class="header-wrapper"><h2 id="x1-inleiding"><bdi class="secno">1. </bdi>Inleiding</h2><a class="self-link" href="#inleiding" aria-label="Permalink for Section 1."></a></div>
+<section id="doel-en-doelgroep"><div class="header-wrapper"><h3 id="x1-1-doel-en-doelgroep"><bdi class="secno">1.1 </bdi>Doel en doelgroep</h3><a class="self-link" href="#doel-en-doelgroep" aria-label="Permalink for Section 1.1"></a></div>
+<p>Dit document beschrijft de functionele specificaties voor de Digikoppeling
+koppelvlakstandaard Grote Berichten, onderdeel van Digikoppeling.</p>
+<p>Het document is bestemd voor architecten en ontwikkelaars die op basis van
+Digikoppeling Grote Berichten gegevens willen uitwisselen. Zie onderstaande
+tabel bij welke taken dit document ondersteunt. Alle webservices die op Grote
+Berichten gebaseerd zijn, moeten conformeren aan de koppelvlakstandaard Grote
+Berichten. Deze wordt tot in detail in dit document gespecificeerd. Het doel van
+dit document is ontwikkelaars te informeren wat deze koppelvlakstandaard nu
+precies inhoudt en waar zij zich aan moeten conformeren. Het gaat hierbij om
+zowel (service) aanbieders als (service) afnemers.</p>
+<table>
+<thead>
+<tr>
+<th>Afkorting</th>
+<th>Rol</th>
+<th>Taak</th>
+<th>Doelgroep?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[MT]</td>
+<td>Management</td>
+<td>Bevoegdheid om namens organisatie (strategische) besluiten te nemen.</td>
+<td><strong>Nee</strong></td>
+</tr>
+<tr>
+<td>[PL]</td>
+<td>Projectleiding</td>
+<td>Verzorgen van de aansturing van projecten.</td>
+<td><strong>Nee</strong></td>
+</tr>
+<tr>
+<td>[A&amp;D]</td>
+<td>Analyseren &amp; ontwerpen (design)</td>
+<td>Analyseren en ontwerpen van oplossings-richtingen. Het verbinden van Business aan de IT.</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>[OT&amp;B]</td>
+<td>Ontwikkelen, testen en beheer</td>
+<td>Ontwikkelt, bouwt en configureert de techniek conform specificaties. Zorgen voor beheer na ingebruikname.</td>
+<td><strong>Ja</strong></td>
+</tr>
+</tbody></table>
+</section><section id="opbouw-digikoppeling-documentatie"><div class="header-wrapper"><h3 id="x1-2-opbouw-digikoppeling-documentatie"><bdi class="secno">1.2 </bdi>Opbouw Digikoppeling documentatie</h3><a class="self-link" href="#opbouw-digikoppeling-documentatie" aria-label="Permalink for Section 1.2"></a></div>
+<p>Digikoppeling is beschreven in een set van documenten. Deze set is als volgt
+opgebouwd:</p>
+<figure id="fig-opbouw-documentatie-digikoppeling">
+  <object data="https://logius-standaarden.github.io/publicatie/dk/actueel/media/DK_Specificatie_structuur.svg" type="image/svg+xml" id="infographic">Overzicht van de onderdelen van de Digikoppeling Standaard, de standaard is onderverdeeld in normatieve en ondersteunende onderdelen</object>
+  <figcaption><a class="self-link" href="#fig-opbouw-documentatie-digikoppeling">Figuur <bdi class="figno">1</bdi></a> <span class="fig-title">Opbouw documentatie Digikoppeling</span></figcaption>
+</figure><p><b>Legenda</b></p>
+<table class="legendum">
+    <thead>
+        <tr>
+            <th><strong>Kleur</strong></th>
+            <th><strong>Soort Document</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="green">Groen</td>
+            <td>Standaard documentatie</td>
+        </tr>
+        <tr>
+            <td class="grey">Grijs</td>
+            <td>Ondersteunende documentatie</td>
+        </tr>
+    </tbody>
+</table><p><b>Beheer</b></p>
+<ul>
+<li><p>De standaarddocumenten (groen/vierkant aangegeven) vallen onder het beheer zoals geformaliseerd in het document <cite><a data-matched-text="[[[?DK-Beheermodel]]]" href="https://gitdocumentatie.logius.nl/publicatie/dk/beheer/">Digikoppeling Beheermodel</a></cite>.</p>
+</li>
+<li><p>De ondersteunende documentatie wordt onderhouden door Logius als de beheerder van de standaard (en afgestemd met stakeholders/ gebruikers).</p>
+</li>
+<li><p>Alle goedgekeurde documenten zijn te vinden op de website van Logius, <a href="https://www.logius.nl/onze-dienstverlening/domeinen/gegevensuitwisseling/digikoppeling">www.logius.nl</a>.</p>
+</li>
+</ul>
+</section><section id="doel-en-scope-van-digikoppeling"><div class="header-wrapper"><h3 id="x1-3-doel-en-scope-van-digikoppeling"><bdi class="secno">1.3 </bdi>Doel en scope van Digikoppeling</h3><a class="self-link" href="#doel-en-scope-van-digikoppeling" aria-label="Permalink for Section 1.3"></a></div>
+<p>Digikoppeling biedt de mogelijkheid om op een gestandaardiseerde wijze berichten
+uit te wisselen tussen partijen. De uitwisseling tussen partijen wordt in drie
+lagen opgedeeld:</p>
+<ul>
+<li><p>Inhoud: Op deze laag worden de afspraken gemaakt de inhoud van het uit te
+  wisselen bericht, dus de structuur, semantiek en waardebereiken.
+  Digikoppeling houdt zich <strong>niet</strong> met de inhoud bezig, ‘Digikoppeling heeft
+  geen boodschap aan de boodschap’.</p>
+</li>
+<li><p>Logistiek: Op deze laag bevinden zich de afspraken betreffende</p>
+<p>  transportprotocollen (HTTP), messaging (SOAP), beveiliging</p>
+<p>  (authenticatie en encryptie)en betrouwbaarheid. <em>Dit is de</em></p>
+<p>  <em>Digikoppeling-laag.</em></p>
+</li>
+<li><p>Transport: deze laag verzorgt het daadwerkelijke transport van</p>
+<p>  het bericht.</p>
+</li>
+</ul>
+<p>Digikoppeling richt zich dus uitsluitend op de logistieke laag. Deze afspraken
+komen in de koppelvlakstandaards en andere voorzieningen. In het geval van WUS
+en ebMS2 komt de logistieke laag overeen met de ‘header’ van het bericht en gaat
+de ‘body’ uitsluitend over de inhoud. In het geval van Digikoppeling grote
+berichten is een deel van de logistieke informatie opgenomen in de ‘body’ van
+het bericht in de vorm van gestandaardiseerde meta-data.</p>
+<section id="leidend-principe"><div class="header-wrapper"><h4 id="x1-3-1-leidend-principe"><bdi class="secno">1.3.1 </bdi>Leidend principe</h4><a class="self-link" href="#leidend-principe" aria-label="Permalink for Section 1.3.1"></a></div>
+<p>De koppelvlakstandaarden dienen te leiden tot een maximum aan interoperabiliteit
+met een minimum aan benodigde ontwikkelinspanning.</p>
+<p>Daarom wordt gekozen voor bewezen interoperabele internationale standaarden.</p>
+<p>Digikoppeling maakt berichtenuitwisseling mogelijk op basis van de ebXML/ebMS2
+en WUS families van standaarden inclusief de daarbij behorende verwante
+standaarden.</p>
+<div class="note" role="note" id="issue-container-generatedID"><div role="heading" class="note-title marker" id="h-note" aria-level="5"><span>Noot</span></div><aside class=""><div class="header-wrapper"><h4 id="digikoppeling-rest-api-profiel-en-grote-berichten">Digikoppeling REST API profiel en Grote Berichten</h4><a class="self-link" href="#digikoppeling-rest-api-profiel-en-grote-berichten" aria-label="Permalink for this Section"></a></div>
+<p>Naast ebXML/ebMS2 en WUS profielen kent Digikoppeling ook een REST API profiel. 
+De koppelvlakstandaard Grote Berichten is met name bedoeld en geschikt voor gebruik in de context van ebMS2 en WUS. 
+In geval van gebruik van een REST API koppelvlak zal het in veel gevallen mogelijk zijn om het grote bestand direct over te zenden. Mocht dit niet mogelijk zijn dan kan ook voor het REST API profiel gebruik gemaakt worden van de koppelvlakstandaard Grote Berichten. Het stuurbericht met de meta data over het grote bestand kan dan conform de afspraken in deze koppelvlakstandaard Grote Berichten worden opgesteld en met behulp van een (REST) API worden aangeleverd bij de ontvanger. 
+	
+	</p>
+</aside></div><p>Aan te sluiten overheidsorganisaties hebben aangegeven op een uniforme manier
+(één stekker) te willen aansluiten aan Digikoppeling. Organisaties die
+beschikken over eigen middleware (ESB, Broker, Gateway) kunnen de aansluiting
+aan Digikoppeling, de adapters, in het algemeen realiseren via voorzieningen in
+die middleware.</p>
+<p>De architectuur voor toepassing van Digikoppeling standaard is beschreven in het
+document “Digikoppeling_Architectuur”.</p>
+</section></section><section id="koppelvlak-koppelvlakstandaard"><div class="header-wrapper"><h3 id="x1-4-koppelvlak-koppelvlakstandaard"><bdi class="secno">1.4 </bdi>Koppelvlak &amp; koppelvlakstandaard</h3><a class="self-link" href="#koppelvlak-koppelvlakstandaard" aria-label="Permalink for Section 1.4"></a></div>
+<p>Een koppelvlak is een interface die volgens standaarden de gegevensuitwisseling
+verzorgt. Het werken met vaste standaarden is essentieel voor een koppelvlak.
+Hierdoor wordt implementatie vergemakkelijkt. Ook wordt het mogelijk diverse
+soorten berichten door te sturen met een grote mate van interoperabiliteit,
+omdat via de standaard afspraken over hun inhoud gemaakt is.</p>
+<p>Een van de belangrijkste eisen die door de overheid gesteld worden bij de
+inrichting van generieke voorzieningen is dat er niet veel maatwerk ontwikkeld
+hoeft te worden, maar dat er van “off the shelf” commercieel of OPEN geleverde
+software gebruik gemaakt kan worden. Voor Digikoppeling, dus voor de logistieke
+laag, betreft dat het niet willen ontwikkelen van software voor de adapters. Dit
+doel kan bereikt (benaderd) worden doordat gekozen wordt voor internationale (de
+jure of de facto) vastgelegde standaards, die door “alle” leveranciers
+interoperabel zijn geïmplementeerd.</p>
+<p>Een andere eis is dat met name afnemers gebruik kunnen maken van één “stekker”
+(één logistiek koppelpunt).</p>
+<section id="specificatie-van-de-koppelvlakstandaard"><div class="header-wrapper"><h4 id="x1-4-1-specificatie-van-de-koppelvlakstandaard"><bdi class="secno">1.4.1 </bdi>Specificatie van de koppelvlakstandaard</h4><a class="self-link" href="#specificatie-van-de-koppelvlakstandaard" aria-label="Permalink for Section 1.4.1"></a></div>
+<p>De koppelvlakspecificatie beschrijft de eisen waar de adapters aan moeten
+voldoen om interoperabel met elkaar te kunnen communiceren.</p>
+<p>De Digikoppeling Grote Berichten Standaard beschrijft dan ook niet de inhoud van
+het grote bericht. Wel richt de standaard zich op de beschrijving (metadata) van
+het grote bericht.</p>
+</section></section><section id="opbouw-van-dit-document"><div class="header-wrapper"><h3 id="x1-5-opbouw-van-dit-document"><bdi class="secno">1.5 </bdi>Opbouw van dit document</h3><a class="self-link" href="#opbouw-van-dit-document" aria-label="Permalink for Section 1.5"></a></div>
+<p>Hoofdstuk 1 bevat een aantal algemene inleidende onderwerpen. Hoofdstuk 2 bevat
+de kern van de standaard met de algemene gebruiksvoorwaarden.</p>
+<p>Hoofdstuk 3 gaat in op het gebruik van de metadata.</p>
+<p>Hoofdstuk 4 gaat in op de wijze waarop grote bestanden uitgewisseld worden.</p>
+<p>Hoofdstuk 5 bevat de referenties en bijlagen.</p>
+<p>Begrippen en afkortingen worden toegelicht in het document
+“Digikoppeling_Architectuur”.</p>
+<p>Dit document en andere documentatie is beschikbaar op
+<a href="http://www.logius.nl/digikoppeling">www.logius.nl/Digikoppeling</a></p>
+</section></section>
+  <section id="koppelvlakstandaard-grote-berichten"><div class="header-wrapper"><h2 id="x2-koppelvlakstandaard-grote-berichten"><bdi class="secno">2. </bdi>Koppelvlakstandaard Grote Berichten</h2><a class="self-link" href="#koppelvlakstandaard-grote-berichten" aria-label="Permalink for Section 2."></a></div>
+<section id="inleiding-0"><div class="header-wrapper"><h3 id="x2-1-inleiding"><bdi class="secno">2.1 </bdi>Inleiding</h3><a class="self-link" href="#inleiding-0" aria-label="Permalink for Section 2.1"></a></div>
+<p>De situatie kan zich voordoen dat een Digikoppeling bericht een grootte krijgt
+die niet meer efficiënt door de Digikoppeling adapters verwerkt kan worden. Ook kan
+het zich voordoen dat er behoefte bestaat aan het buiten de normale procesgang
+('out-of-band') uitwisselen van grote hoeveelheden informatie tussen systemen.
+In die gevallen zal dit “grote bericht” op een andere wijze verstuurd moeten
+worden: middels de Digikoppeling Koppelvlakstandaard Grote Berichten. De
+volgende aanpak wordt dan gehanteerd:</p>
+<ul>
+<li><p>De verzender stelt een bestand samen uit (een deel van) de gegevens die
+  normaliter in het “grote bericht” verzonden zou worden. Het resultaat wordt
+  aangeduid met de term “groot bestand”. Merk op dat dit ook een “groot” xml
+  bestand kan zijn, een CAD bestand, een PDF document, een ZIP bestand, et
+  cetera.</p>
+</li>
+<li><p>De verzender stelt metadata samen over het grote bestand en deelt deze
+  metadata in een Digikoppeling-bericht: bij de PULL- en PUSH-principes op
+  eigen initiatief (in een zgn. stuurbericht), bij het POLL-principe als
+  antwoord op een verzoek van de ontvanger.</p>
+</li>
+<li><p>Uitwisseling van het grote bestand vindt plaats via een PULL, een PUSH of
+  een POLL principe.<br>  Bij het PULL en POLL principe biedt de verzender het groot bestand aan via een Grote
+  Berichten File service aan de ontvanger.<br>  Bij het PUSH principe stuurt de verzender het groot bestand naar de Grote
+  Berichten File service van de ontvanger.</p>
+</li>
+<li><p>De bestandsoverdracht is niet “betrouwbaar”; hiervoor dient de ontvanger
+  aanvullende maatregelen te implementeren (retry-mechanisme,
+  foutafhandeling). De Koppelvlakstandaard bevat hiervoor handvatten.
+  Toepassing van deze handvatten in concrete implementaties vallen buiten de
+  scope van het koppelvlak.</p>
+</li>
+</ul>
+<p>Merk op dat het stuurbericht naast metadata ook voorzien kan zijn van
+inhoudelijke informatie die al nodig is bij de verwerking van het bericht.</p>
+<p>Dit document beschrijft welke gegevens er in de metadata opgenomen moeten worden
+en hoe het HTTP 1.1 protocol gebruikt moet worden voor de overdracht van het
+grote bestand.</p>
+</section><section id="verzenden-van-grote-berichten"><div class="header-wrapper"><h3 id="x2-2-verzenden-van-grote-berichten"><bdi class="secno">2.2 </bdi>Verzenden van Grote Berichten</h3><a class="self-link" href="#verzenden-van-grote-berichten" aria-label="Permalink for Section 2.2"></a></div>
+<section id="pull-principe"><div class="header-wrapper"><h4 id="x2-2-1-pull-principe"><bdi class="secno">2.2.1 </bdi>Pull Principe</h4><a class="self-link" href="#pull-principe" aria-label="Permalink for Section 2.2.1"></a></div>
+<p>Het principe is dat de verzender het grote bestand aanbiedt via een Grote
+Berichten File Service en een bericht stuurt aan de ontvanger dat het bericht
+geplaatst is, de ontvanger kan het bestand vervolgens ophalen.</p>
+<p>
+      </p><figure id="fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-zender">
+        <img src="media/UitwisselingGrootbestandviaGBfileservice_zender.png" alt="Uitwisseling groot bestand via Grote Berichten file service van de zender">
+        <figcaption><a class="self-link" href="#fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-zender">Figuur <bdi class="figno">2</bdi></a> <span class="fig-title">Uitwisseling groot bestand via Grote Berichten file service van de zender</span></figcaption>
+      </figure>
+    <p></p>
+<p>In bovenstaand figuur is dit grafisch weergegeven.</p>
+<ul>
+<li><p>Stap 1: De verzender verstuurt het bericht met de meta-data van het bestand,
+bijvoorbeeld naam, locatie, grootte etc.</p>
+</li>
+<li><p>Stap 2: De ontvanger ontvangt het bericht met de meta-data, en download en
+verwerkt vervolgens het bestand (PULL).</p>
+</li>
+</ul>
+<p>Opmerking<br>De verzender maakt hiervoor het te verzenden bestand gereed , eventueel wordt
+dit in meerdere delen gesplitst als dit wenselijk is.</p>
+</section><section id="push-principe"><div class="header-wrapper"><h4 id="x2-2-2-push-principe"><bdi class="secno">2.2.2 </bdi>Push Principe</h4><a class="self-link" href="#push-principe" aria-label="Permalink for Section 2.2.2"></a></div>
+<p>Het principe is dat de verzender het grote bestand aanbiedt aan de Grote
+Berichten File Service van de ontvanger (via een upload) en een bericht stuurt
+aan de ontvanger dat het grote bestand verstuurd is, de ontvanger kan het
+bestand vervolgens verwerken.</p>
+<p>
+      </p><figure id="fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-ontvanger">
+        <img src="media/UitwisselingGrootbestandviaGBfileservice_ontvanger.png" alt="Uitwisseling groot bestand via Grote Berichten file service van de ontvanger">
+        <figcaption><a class="self-link" href="#fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-ontvanger">Figuur <bdi class="figno">3</bdi></a> <span class="fig-title">Uitwisseling groot bestand via Grote Berichten file service van de ontvanger</span></figcaption>
+      </figure>
+    <p></p>
+<p>In bovenstaand figuur is dit grafisch weergegeven.</p>
+<ul>
+<li><p>Stap 1: De verzender verstuurt het grote bericht naar de Grote berichten File
+service van de ontvanger.</p>
+</li>
+<li><p>Stap 2: De verzender verstuurt het bericht met de meta-data van het bestand,
+bijvoorbeeld naam, locatie, grootte etc.</p>
+</li>
+</ul>
+<p>Opmerking<br>De verzender maakt hiervoor het te verzenden bestand gereed, eventueel wordt dit
+in meerdere delen gesplitst als dit wenselijk is.</p>
+</section><section id="poll-principe"><div class="header-wrapper"><h4 id="x2-2-3-poll-principe"><bdi class="secno">2.2.3 </bdi>Poll Principe</h4><a class="self-link" href="#poll-principe" aria-label="Permalink for Section 2.2.3"></a></div>
+<p>Het principe is dat de verzender het grote bestand aanbiedt via een Grote
+Berichten File Service, maar dat de ontvanger het initiatief neemt tot de
+uitwisseling van de metadata: de ontvanger vraagt periodiek bij een POLL-service
+van de verzender op of er grote bestanden voor hem klaarstaan.</p>
+<p>Het POLL-verzoek en het antwoord met de metadata worden, net als het
+stuurbericht bij de bovenstaande principes, uitgewisseld via een Digikoppeling
+koppelvlak. Het ophalen van het grote bestand verloopt vervolgens identiek aan
+het PULL principe, zoals beschreven in hoofdstuk <a href="#bestandsoverdracht" data-matched-text="[[[#bestandsoverdracht]]]" class="sec-ref"><bdi class="secno">4. </bdi>Bestandsoverdracht</a>.</p>
+<figure id="fig-uitwisseling-groot-bestand-via-een-poll-service-van-de-verzender">
+   <div data-processed="true"><svg id="mermaid-1796224991953" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="max-width: 588px;" viewBox="-50 -10 588 347" role="graphics-document document" aria-roledescription="sequence"><g><rect x="338" y="261" fill="#eaeaea" stroke="#666" width="150" height="65" name="Verzender" rx="3" ry="3" class="actor actor-bottom"></rect><text x="413" y="293.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="413" dy="0">Verzender</tspan></text></g><g><rect x="0" y="261" fill="#eaeaea" stroke="#666" width="150" height="65" name="Ontvanger" rx="3" ry="3" class="actor actor-bottom"></rect><text x="75" y="293.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="75" dy="0">Ontvanger</tspan></text></g><g><line id="actor1" x1="413" y1="65" x2="413" y2="261" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="Verzender" data-et="life-line" data-id="Verzender"></line><g id="root-1" data-et="participant" data-type="participant" data-id="Verzender"><rect x="338" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="Verzender" rx="3" ry="3" class="actor actor-top"></rect><text x="413" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="413" dy="0">Verzender</tspan></text></g></g><g><line id="actor0" x1="75" y1="65" x2="75" y2="261" class="actor-line 200" stroke-width="0.5px" stroke="#999" name="Ontvanger" data-et="life-line" data-id="Ontvanger"></line><g id="root-0" data-et="participant" data-type="participant" data-id="Ontvanger"><rect x="0" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" name="Ontvanger" rx="3" ry="3" class="actor actor-top"></rect><text x="75" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor actor-box" style="text-anchor: middle; font-size: 16px; font-weight: 400;"><tspan x="75" dy="0">Ontvanger</tspan></text></g></g><style>
+#mermaid-1796224991953{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1796224991953 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1796224991953 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1796224991953 .error-icon{fill:#552222;}#mermaid-1796224991953 .error-text{fill:#552222;stroke:#552222;}#mermaid-1796224991953 .edge-thickness-normal{stroke-width:1px;}#mermaid-1796224991953 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1796224991953 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1796224991953 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1796224991953 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1796224991953 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1796224991953 .marker{fill:#333333;stroke:#333333;}#mermaid-1796224991953 .marker.cross{stroke:#333333;}#mermaid-1796224991953 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-1796224991953 p{margin:0;}#mermaid-1796224991953 .actor{stroke:#9370DB;fill:#ECECFF;stroke-width:1;}#mermaid-1796224991953 rect.actor.outer-path[data-look="neo"]{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 rect.note[data-look="neo"]{stroke:#aaaa33;fill:#fff5ad;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 text.actor&gt;tspan{fill:black;stroke:none;}#mermaid-1796224991953 .actor-line{stroke:#9370DB;}#mermaid-1796224991953 .innerArc{stroke-width:1.5;stroke-dasharray:none;}#mermaid-1796224991953 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#333;}#mermaid-1796224991953 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#333;}#mermaid-1796224991953 [id$="-arrowhead"] path{fill:#333;stroke:#333;}#mermaid-1796224991953 .sequenceNumber{fill:white;}#mermaid-1796224991953 [id$="-sequencenumber"]{fill:#333;}#mermaid-1796224991953 [id$="-crosshead"] path{fill:#333;stroke:#333;}#mermaid-1796224991953 .messageText{fill:#333;stroke:none;}#mermaid-1796224991953 .labelBox{stroke:#9370DB;fill:#ECECFF;filter:none;}#mermaid-1796224991953 .labelText,#mermaid-1796224991953 .labelText&gt;tspan{fill:black;stroke:none;}#mermaid-1796224991953 .loopText,#mermaid-1796224991953 .loopText&gt;tspan{fill:black;stroke:none;}#mermaid-1796224991953 .sectionTitle,#mermaid-1796224991953 .sectionTitle&gt;tspan{fill:black;stroke:none;}#mermaid-1796224991953 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#9370DB;fill:#9370DB;}#mermaid-1796224991953 .note{stroke:#aaaa33;fill:#fff5ad;}#mermaid-1796224991953 .noteText,#mermaid-1796224991953 .noteText&gt;tspan{fill:black;stroke:none;font-weight:normal;}#mermaid-1796224991953 .activation0{fill:#f4f4f4;stroke:#666;}#mermaid-1796224991953 .activation1{fill:#f4f4f4;stroke:#666;}#mermaid-1796224991953 .activation2{fill:#f4f4f4;stroke:#666;}#mermaid-1796224991953 .actorPopupMenu{position:absolute;}#mermaid-1796224991953 .actorPopupMenuPanel{position:absolute;fill:#ECECFF;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#mermaid-1796224991953 .actor-man circle,#mermaid-1796224991953 line{fill:#ECECFF;stroke-width:2px;}#mermaid-1796224991953 g rect.rect{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));stroke:#9370DB;}#mermaid-1796224991953 .node .neo-node{stroke:#9370DB;}#mermaid-1796224991953 [data-look="neo"].node rect,#mermaid-1796224991953 [data-look="neo"].cluster rect,#mermaid-1796224991953 [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 [data-look="neo"].swimlane.cluster rect{filter:none;}#mermaid-1796224991953 [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#mermaid-1796224991953 [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#mermaid-1796224991953 [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 [data-look="neo"].node circle .state-start{fill:#000000;}#mermaid-1796224991953 [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mermaid-1796224991953 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}
+</style><g></g><defs><symbol id="mermaid-1796224991953-computer" width="24" height="24"><path transform="scale(.5)" d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z"></path></symbol></defs><defs><symbol id="mermaid-1796224991953-database" fill-rule="evenodd" clip-rule="evenodd"><path transform="scale(.5)" d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z"></path></symbol></defs><defs><symbol id="mermaid-1796224991953-clock" width="24" height="24"><path transform="scale(.5)" d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z"></path></symbol></defs><defs><marker id="mermaid-1796224991953-arrowhead" refX="7.9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M -1 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker id="mermaid-1796224991953-crosshead" markerWidth="15" markerHeight="8" orient="auto" refX="4" refY="4.5"><path fill="none" stroke="#000000" stroke-width="1pt" d="M 1,2 L 6,7 M 6,2 L 1,7" style="stroke-dasharray: 0, 0;"></path></marker></defs><defs><marker id="mermaid-1796224991953-filled-head" refX="15.5" refY="7" markerWidth="20" markerHeight="28" orient="auto"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker id="mermaid-1796224991953-sequencenumber" refX="15" refY="15" markerWidth="60" markerHeight="40" orient="auto"><circle cx="15" cy="15" r="6"></circle></marker></defs><defs><marker id="mermaid-1796224991953-solidTopArrowHead" refX="7.9" refY="7.25" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 8 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1796224991953-solidBottomArrowHead" refX="7.9" refY="0.75" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 10 0 L 0 8 z"></path></marker></defs><defs><marker id="mermaid-1796224991953-stickTopArrowHead" refX="7.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 0 L 7 7" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><defs><marker id="mermaid-1796224991953-stickBottomArrowHead" refX="7.5" refY="0" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M 0 7 L 7 0" stroke="black" stroke-width="1.5" fill="none"></path></marker></defs><g><rect x="408" y="109" fill="#EDF2AE" stroke="#666" width="10" height="44" class="activation0"></rect></g><g><rect x="408" y="197" fill="#EDF2AE" stroke="#666" width="10" height="44" class="activation0"></rect></g><text x="241" y="80" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">POLL-verzoek (Digikoppeling)</text><line x1="76" y1="109" x2="405" y2="109" class="messageLine0" data-et="message" data-id="i0" data-from="Ontvanger" data-to="Verzender" stroke-width="2" stroke="none" marker-end="url(#mermaid-1796224991953-arrowhead)" style="fill: none;"></line><text x="244" y="124" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Metadata (leeg als er niets klaarstaat)</text><line x1="408" y1="153" x2="79" y2="153" class="messageLine0" data-et="message" data-id="i2" data-from="Verzender" data-to="Ontvanger" stroke-width="2" stroke="none" marker-end="url(#mermaid-1796224991953-arrowhead)" style="fill: none;"></line><text x="241" y="168" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Bestandsverzoek (HTTP GET)</text><line x1="76" y1="197" x2="405" y2="197" class="messageLine0" data-et="message" data-id="i4" data-from="Ontvanger" data-to="Verzender" stroke-width="2" stroke="none" marker-end="url(#mermaid-1796224991953-arrowhead)" style="fill: none;"></line><text x="244" y="212" text-anchor="middle" dominant-baseline="middle" alignment-baseline="middle" class="messageText" dy="1em" style="font-size: 16px; font-weight: 400;">Groot bestand</text><line x1="408" y1="241" x2="79" y2="241" class="messageLine0" data-et="message" data-id="i6" data-from="Verzender" data-to="Ontvanger" stroke-width="2" stroke="none" marker-end="url(#mermaid-1796224991953-arrowhead)" style="fill: none;"></line></svg></div>
+   <figcaption><a class="self-link" href="#fig-uitwisseling-groot-bestand-via-een-poll-service-van-de-verzender">Figuur <bdi class="figno">4</bdi></a> <span class="fig-title">Uitwisseling groot bestand via een POLL-service van de verzender</span></figcaption>
+</figure><p>In bovenstaand figuur is dit grafisch weergegeven.</p>
+<ul>
+<li><p>Stap 1: De ontvanger vraagt bij de POLL-service van de verzender op of er
+grote bestanden voor hem klaarstaan.</p>
+</li>
+<li><p>Stap 2: De verzender antwoordt met de meta-data van de klaarstaande bestanden,
+bijvoorbeeld naam, locatie, grootte etc. Staat er geen bestand klaar, dan bevat
+het antwoord geen metadata.</p>
+</li>
+<li><p>Stap 3: De ontvanger haalt het bestand op bij de URL uit de meta-data.</p>
+</li>
+<li><p>Stap 4: De verzender verstuurt het bestand.</p>
+</li>
+</ul>
+</section></section><section id="gebruiksvoorwaarden"><div class="header-wrapper"><h3 id="x2-3-gebruiksvoorwaarden"><bdi class="secno">2.3 </bdi>Gebruiksvoorwaarden</h3><a class="self-link" href="#gebruiksvoorwaarden" aria-label="Permalink for Section 2.3"></a></div>
+<p>Voor het gebruik van het Digikoppeling Koppelvlakstandaard Grote Berichten
+gelden onderstaande algemene eisen:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Referentie</strong></th>
+<th><strong>Specificatie</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VW000</td>
+<td>Partijen <em class="rfc2119">MOGEN</em> bilateraal overeen komen bij welke MiB berichtomvang de standaard Grote Berichten van toepassing is of dat volstaan kan worden met een gewone Digikoppeling uitwisseling sec</td>
+</tr>
+<tr>
+<td></td>
+<td>Een harde grens voor de berichtomvang is lastig te bepalen en in praktische zin is er sprake van overlap. Daarom is er voor gekozen dat partijen bilaterale afspraken kunnen maken waarin afgeweken wordt van de genoemde grens onder VW001, met dien verstande dat door het bilateraal karakter het nooit als argument gebruikt kan worden om andere organisaties te verplichten hieraan te voldoen.</td>
+</tr>
+<tr>
+<td>VW001</td>
+<td>Als partijen niet tot overeenstemming komen <em class="rfc2119">MOETEN</em> zij berichten groter dan 20 MiB via het Koppelvlak Grote Berichten afhandelen.</td>
+</tr>
+<tr>
+<td></td>
+<td>Niet elke ontvanger is in staat om grote berichten te ontvangen (en te verwerken). Daarnaast dient te worden voorkomen dat grote berichten het transactionele berichtenverkeer eventueel zouden kunnen verstoren. Daarom dient ten aanzien van de omvang een harde grens te worden afgesproken.</td>
+</tr>
+<tr>
+<td>VW002</td>
+<td>Voor de overdracht van metadata <em class="rfc2119">MOET</em> gebruik gemaakt worden van Digikoppeling, zoals aangeven in het hoofdstuk Metadata in dit document.</td>
+</tr>
+<tr>
+<td>VW003</td>
+<td>Voor de overdracht van grote bestanden <em class="rfc2119">MOET</em> gebruik gemaakt worden van het mechanisme zoals aangeven in het hoofdstuk Bestandsoverdracht in dit document.</td>
+</tr>
+</tbody></table>
+</section></section>
+  <section id="metadata"><div class="header-wrapper"><h2 id="x3-metadata"><bdi class="secno">3. </bdi>Metadata</h2><a class="self-link" href="#metadata" aria-label="Permalink for Section 3."></a></div>
+<p>De metadata beschrijft de informatie over het bestand dat verstuurd wordt met
+HTTP 1.1. De metadata zelf wordt verzonden via een (WUS/ebMS/API) Digikoppeling Koppelvlak </p>
+<section id="functionele-beschrijving"><div class="header-wrapper"><h3 id="x3-1-functionele-beschrijving"><bdi class="secno">3.1 </bdi>Functionele beschrijving</h3><a class="self-link" href="#functionele-beschrijving" aria-label="Permalink for Section 3.1"></a></div>
+<p>De onderstaande regels zijn van toepassing.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Referentie</strong></th>
+<th><strong>Specificatie</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MD000</td>
+<td>Metadata <em class="rfc2119">MOET</em> verstuurd worden middels een Digikoppeling bericht.</td>
+</tr>
+<tr>
+<td>MD001</td>
+<td>De metadata XML-structuur <em class="rfc2119">MOET</em> voldoen aan het XML schema in hoofdstuk Metadata XML Schema Definitie.  <em>De metadata kan een op zichzelf staand bericht zijn, maar ook een deel van een groter bericht. Het is daarbij ook toegestaan om meerdere grote bestanden in een bericht op te nemen; voor ieder afzonderlijk bestand dient dan afzonderlijk metadata in het bericht te worden opgenomen.</em></td>
+</tr>
+<tr>
+<td>MD002</td>
+<td>Voor ieder groot bestand <em class="rfc2119">MOET</em> een unieke URL gegenereerd te worden; deze URL dient gebruikt te worden om het betreffende bestand op te halen. De URL is dus uniek voor het gehele Digikoppeling domein en wordt in het meta-bericht via het element <code>&lt;location&gt;</code> verstrekt aan de ontvanger. Bij een pull wordt hier <code>&lt;senderUrl&gt;</code> gevuld en bij push wordt hier <code>&lt;receiverUrl&gt;</code> gevuld.  <em>Door aan ieder bestand een unieke URL toe te kennen kan gegarandeerd worden dat het meta-bericht altijd aan het juiste bestand refereert. Het is wel toegestaan om hetzelfde bestand meerdere keren te verzenden (meerdere ontvangers); iedere ontvanger ontvangt dan wel een eigen meta-bericht, maar de URL verwijst dan telkens naar hetzelfde bestand. Ook is het toegestaan om meerdere unieke URL’s naar hetzelfde bestand te laten verwijzen.</em></td>
+</tr>
+<tr>
+<td>MD003</td>
+<td>De metadata <em class="rfc2119">MAG</em> het moment aangeven (datum/tijd) waarop het grote bestand beschikbaar zal zijn (element <code>&lt;creationTime&gt;</code>) ALS dit veld ontbreekt of het moment ligt in het verleden <em class="rfc2119">MOET</em> het bestand, uiterlijk op het moment dat de metadata verzonden wordt, beschikbaar zijn.</td>
+</tr>
+<tr>
+<td>MD004</td>
+<td>De metadata <em class="rfc2119">MAG</em> het moment aangeven tot wanneer het grote bestand beschikbaar zal zijn. Het grote bestand <em class="rfc2119">MOET</em> dan tenminste beschikbaar zijn tot het moment dat in de metadata aangegeven wordt (element <code>&lt;expirationTime&gt;</code>) na dat moment is de beschikbaarheid van het bestand niet meer gegarandeerd.  <em>Door een beperking op te leggen aan de beschikbaarheid wordt voorkomen dat het niet duidelijk is wanneer de betreffende bestanden weer mogen worden verwijderd.</em></td>
+</tr>
+<tr>
+<td>MD005</td>
+<td>De metadata <em class="rfc2119">MOET</em> aangeven hoe groot het bestand is, uitgedrukt in het aantal bytes (element <code>&lt;size&gt;</code>). Indien met deelbestanden wordt gewerkt: de metadata <em class="rfc2119">MOET</em> aangeven hoeveel deelbestanden het zijn, hoe groot elk van de deelbestanden is zijn en hoe groot het totale bestand is   <em>Door de omvang van een bestand vooraf ter beschikking te stellen kunnen de benodigde resources al vooraf gepland worden.</em></td>
+</tr>
+<tr>
+<td>MD006</td>
+<td>De metadata <em class="rfc2119">MOET</em> een checksum geven van het bestand (element <code>&lt;checksum)&gt;</code>. Indien met deelbestanden wordt gewerkt: de metadata <em class="rfc2119">MOET</em> een checksum geven van het totale bestand (element <code>&lt;checksum&gt;</code>). Deze checksum dient te worden weergegeven als een string van hexadecimale digits.<br>Toegestane algoritmen zijn: MD5, SHA-1, SHA256, SHA384, SHA512.<br>Aanbevolen algoritmen zijn: SHA256, SHA384, SHA512. <br><br><em>Door een checksum toe te voegen kan de inhoud van een bestand na de overdracht geverifieerd worden.</em><br><em>(De toepassing van deze algoritmen is hier gericht op (en beperkt tot) detectie van transmissiefouten mbv een checksum. MD5 en SHA-1 zijn daarom in deze context en in verband met backwards compatibiliteit opgenomen als toegestaan).</em></td>
+</tr>
+<tr>
+<td>MD007</td>
+<td>De metadata <em class="rfc2119">MOET</em> de naam van het bestand opgeven, als string, met een lengte van maximaal 200 karakters (element <code>&lt;filename&gt;</code>). De toegestane karakters zijn letters, cijfers, punt, underscore, en hyphen.  De naam van het bestand moet uniek zijn in de context van de uitwisseling tussen twee partijen (OIN verzender – OIN ontvanger).  <em>De eisen ten aanzien van bestandnamen kunnen voor ieder platform verschillend zijn; daarom kan de opgegeven bestandsnaam niet altijd als bestandsnaam aan de zijde van de ontvanger gebruikt worden.</em></td>
+</tr>
+<tr>
+<td>MD008</td>
+<td>De metadata <em class="rfc2119">MAG</em> aangeven wat de context is van het Digikoppeling bericht waar het onderdeel vanuit maakt (attribuut <code>&lt;contextId&gt;</code>).  <em>Met behulp van de contextID is het mogelijk om de context van de applicatie op te nemen. Ook is het mogelijk een correlatie aan te brengen tussen het bestand en de metadata. Daarvoor moet het bestand dezelfde contextID bevatten.</em></td>
+</tr>
+<tr>
+<td>MD009</td>
+<td>De metadata <em class="rfc2119">MOET</em> het Internet media type (MIME type of Content-type) specificeren van het bestand (element <code>&lt;contentType&gt;</code>) [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2046" title="Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types">rfc2046</a></cite>].</td>
+</tr>
+<tr>
+<td>MD010</td>
+<td>De metadata <em class="rfc2119">MOET</em> bij pull en poll de URL van de verzender (element <code>&lt;senderUrl&gt;</code>) en bij push de URL van de ontvanger (element <code>&lt;receiverUrl&gt;</code>) bevatten.</td>
+</tr>
+</tbody></table>
+<p>In de bijlagen zijn de XML Schema definities (XSD) en XML voorbeeldberichten
+opgenomen.</p>
+</section><section id="opbouw-en-structuur-xml-schema-definities"><div class="header-wrapper"><h3 id="x3-2-opbouw-en-structuur-xml-schema-definities"><bdi class="secno">3.2 </bdi>Opbouw en structuur XML Schema definities</h3><a class="self-link" href="#opbouw-en-structuur-xml-schema-definities" aria-label="Permalink for Section 3.2"></a></div>
+<p>Om volledig backwards compatible te blijven met de vorige versie van de DK GB
+standaard waarin alleen het PULL principe was gespecificeerd worden voor PULL en
+PUSH aparte schema’s gehanteerd waarbij het PULL schema ongewijzigd is t.o.v. de
+vorige versie.</p>
+<p>Het POLL principe gebruikt hetzelfde schema als het PULL principe.</p>
+<section id="pull-schema"><div class="header-wrapper"><h4 id="x3-2-1-pull-schema"><bdi class="secno">3.2.1 </bdi>PULL Schema</h4><a class="self-link" href="#pull-schema" aria-label="Permalink for Section 3.2.1"></a></div>
+<p>Het PULL schema bevat een request bericht definitie. De DK GB PULL variant laat
+de invulling van de response verder vrij en definieert alleen (size error) en
+(checksum error) in algemene zin.</p>
+</section><section id="push-schema"><div class="header-wrapper"><h4 id="x3-2-2-push-schema"><bdi class="secno">3.2.2 </bdi>PUSH Schema</h4><a class="self-link" href="#push-schema" aria-label="Permalink for Section 3.2.2"></a></div>
+<p>Het PUSH schema kent een request en een response bericht definitie.</p>
+<p>De PUSH request biedt de mogelijkheid om eventueel aan te geven in het bericht
+dat het grote bestand uit meerdere onderdelen (‘parts’) bestaat.</p>
+<p>Gebruik van de PUSH response definitie is optioneel. Partijen mogen ook
+overeenkomen om een eigen berichtstructuur voor de response te gebruiken. Indien
+het responsebericht van het PUSH XML Schema wordt gebruikt moet het volledig
+worden ingevuld (D.w.z. de ontvangststatus van het grote bestand en van de
+eventuele onderdelen zowel bij succesvolle ontvangst als bij fouten).</p>
+</section><section id="push-response-bericht-statuscodes"><div class="header-wrapper"><h4 id="x3-2-3-push-response-bericht-statuscodes"><bdi class="secno">3.2.3 </bdi>PUSH response bericht statuscodes</h4><a class="self-link" href="#push-response-bericht-statuscodes" aria-label="Permalink for Section 3.2.3"></a></div>
+<p>De volgende statuscodes zijn voorgedefinieerd in het PUSH responsebericht:</p>
+<ul>
+<li><p>OK</p>
+</li>
+<li><p>FILE_NOT_FOUND</p>
+</li>
+<li><p>CHECKSUM_TYPE_NOT_SUPPORTED</p>
+</li>
+<li><p>CHECKSUM_ERROR</p>
+</li>
+<li><p>INCORRECT_FILE_SIZE</p>
+</li>
+<li><p>COMPRESSION_NOT_SUPPORTED</p>
+</li>
+<li><p>DECOMPRESSION_ERROR</p>
+</li>
+<li><p>UNKNOWN_ERROR</p>
+</li>
+</ul>
+<p>Zie ook de XSD’s in de bijlage.</p>
+</section></section></section>
+  <section id="bestandsoverdracht"><div class="header-wrapper"><h2 id="x4-bestandsoverdracht"><bdi class="secno">4. </bdi>Bestandsoverdracht</h2><a class="self-link" href="#bestandsoverdracht" aria-label="Permalink for Section 4."></a></div>
+<section id="functionaliteit"><div class="header-wrapper"><h3 id="x4-1-functionaliteit"><bdi class="secno">4.1 </bdi>Functionaliteit</h3><a class="self-link" href="#functionaliteit" aria-label="Permalink for Section 4.1"></a></div>
+<p>Bij elke bestandsoverdracht dient een bijbehorend meta-bericht via Digikoppeling
+te worden verzonden. Bij het POLL principe is dit meta-bericht het antwoord op
+het POLL-verzoek van de ontvanger.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Referentie</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Specificatie</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GB000</td>
+<td>PUSH / PULL</td>
+<td>De bestandsoverdracht <em class="rfc2119">MOET</em> gerealiseerd worden op basis van het HTTP protocol, versie 1.1, conform [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7230" title="Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing">rfc7230</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7231" title="Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content">rfc7231</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7232" title="Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests">rfc7232</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7233" title="Hypertext Transfer Protocol (HTTP/1.1): Range Requests">rfc7233</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7234" title="Hypertext Transfer Protocol (HTTP/1.1): Caching">rfc7234</a></cite>] en [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7235" title="Hypertext Transfer Protocol (HTTP/1.1): Authentication">rfc7235</a></cite>].</td>
+</tr>
+<tr>
+<td>GB001</td>
+<td>PULL</td>
+<td>Zowel de client als de server <em class="rfc2119">MOET</em> de BYTE-RANGE optie ondersteunen conform [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7233" title="Hypertext Transfer Protocol (HTTP/1.1): Range Requests">rfc7233</a></cite>] (i.e. Range, If-match, If-range, ETag en Content-range) [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7232" title="Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests">rfc7232</a></cite>] en [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7233" title="Hypertext Transfer Protocol (HTTP/1.1): Range Requests">rfc7233</a></cite>].   De BYTE-RANGE optie wordt gebruikt om in geval van een resume onnodige hertransmissie van data te voorkomen. Hierdoor kan de voortgang van de bestandsoverdracht gegarandeerd worden.  De ondersteuning van de byte ranges is niet verplicht conform de RFC maar in de Digikoppeling-context wel.</td>
+</tr>
+<tr>
+<td>GB002</td>
+<td>PUSH / PULL</td>
+<td>De client <em class="rfc2119">MOET</em> de bestandsoverdracht initiëren door middel van een HTTP GET request (bij PULL) of een HTTP PUT (bij PUSH) conform [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7231" title="Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content">rfc7231</a></cite>].</td>
+</tr>
+<tr>
+<td>GB003</td>
+<td>PULL</td>
+<td>Indien de client een OK response ontvangt (200), dan kan de client het grote bestand op basis van deze response reconstrueren; eventuele eerder ontvangen bytes <em class="rfc2119">MOET</em> de client daarbij negeren (of overschrijven).</td>
+</tr>
+<tr>
+<td>GB004</td>
+<td>PULL</td>
+<td>Indien de client een Partial Content response ontvangt (206), dan <em class="rfc2119">MOET</em> de client het grote bestand op basis van deze en alle eerdere (partiële) responses reconstrueren; eventuele overlappende byte ranges <em class="rfc2119">MOET</em> de client daarbij overschrijven met de laatst ontvangen data.</td>
+</tr>
+<tr>
+<td>GB005</td>
+<td>PULL</td>
+<td>Indien de HTTP verbinding verbroken wordt voordat het volledige grote bestand ontvangen is, en de client wil de overdracht hervatten dan <em class="rfc2119">MOET</em> dit plaatsvinden door middel van een “Range” request conform [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7233" title="Hypertext Transfer Protocol (HTTP/1.1): Range Requests">rfc7233</a></cite>].   De “Range” request maakt deel uit van de BYTE-RANGE optie. Indien de server byte ranges ondersteunt, dan zal deze een Partial Content response (206) naar de client sturen; indien de server geen byte ranges ondersteunt, dan zal deze een OK response sturen. De exacte response van de server is afhankelijke van eventueel aanwezige condities (if-range, if-match en if-unmodified-since) [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc7233" title="Hypertext Transfer Protocol (HTTP/1.1): Range Requests">rfc7233</a></cite>].</td>
+</tr>
+<tr>
+<td>GB016</td>
+<td>PUSH</td>
+<td>Bij elke HTTP PUT <em class="rfc2119">MOET</em> het bestand aan de ontvangende kant worden overschreven.</td>
+</tr>
+<tr>
+<td>GB017</td>
+<td>PUSH</td>
+<td>Verzender KAN ZIP toepassen als container om de payload heen. Ook moet multipart met zip worden ondersteund. Compressie is geen vereiste of doel van ZIP. Wel een mogelijkheid.</td>
+</tr>
+<tr>
+<td>GB018</td>
+<td>Algemeen</td>
+<td>De verzender <em class="rfc2119">MOET</em> foutherstel kunnen uitvoeren nav het response bericht. (Het response bericht dient aan te geven welke fout is opgetreden. Het GB PUSH XSD schema kent hiervoor een optioneel te gebruiken berichtstructuur – zie de voorgedefinieerde foutcodes en foutmeldingen van het GB PUSH XSD schema).</td>
+</tr>
+<tr>
+<td>GB021</td>
+<td>POLL</td>
+<td>De bestandsoverdracht bij het POLL principe <em class="rfc2119">MOET</em> voldoen aan dezelfde eisen als het PULL principe. Het POLL-verzoek en het antwoord met de metadata vallen buiten dit document; daarvoor gelden de eisen van het gebruikte Digikoppeling koppelvlak.</td>
+</tr>
+</tbody></table>
+</section><section id="beveiliging"><div class="header-wrapper"><h3 id="x4-2-beveiliging"><bdi class="secno">4.2 </bdi>Beveiliging</h3><a class="self-link" href="#beveiliging" aria-label="Permalink for Section 4.2"></a></div>
+<p>Alleen de beoogde verzender en ontvanger moeten in staat zijn om een groot
+bestand te plaatsen of op te halen. Autorisatie moet daarom plaatsvinden aan de
+hand van het OIN uit het certificaat van deze partijen.</p>
+<table>
+<thead>
+<tr>
+<th>Referentie</th>
+<th><strong>Type</strong></th>
+<th><strong>Specificatie</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GB006</td>
+<td>PUSH / PULL</td>
+<td>Het HTTP transport <em class="rfc2119">MOET</em> beveiligd zijn met TLS. Aanbieder en afnemer ondersteunen de minimaal ondersteunde TLS encryptie algoritmen en sleutellengtes zoals beschreven in het [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>]) op basis van een valide PKIoverheid certificaat [<cite><a class="bibref" data-link-type="biblio" href="#bib-pkio-cert" title="Overzicht PKIoverheid certificaten">PKIO-Cert</a></cite>].</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Meer informatie in het [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>]</td>
+</tr>
+<tr>
+<td>GB007</td>
+<td>PUSH / PULL</td>
+<td>De minimaal ondersteunde TLS encryptie algoritmen en sleutellengtes worden beschreven in het [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>].</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Meer informatie in het [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>]</td>
+</tr>
+<tr>
+<td>GB008</td>
+<td>PUSH / PULL</td>
+<td>Zowel de client als de server organisatie <em class="rfc2119">MOET</em> zich authentiseren met een PKIoverheid certificaat [<cite><a class="bibref" data-link-type="biblio" href="#bib-pki-ca" title="Aansluiten als Trust Service Provider">PKI-CA</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-pkio-cert" title="Overzicht PKIoverheid certificaten">PKIO-Cert</a></cite>].</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>De basis voor authenticatie en autorisatie in Digikoppeling is OIN. Achtergronden over dit gebruik zijn opgenomen in de Digikoppeling richtlijnen [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>] (2-zijdig TLS).</td>
+</tr>
+<tr>
+<td>GB009</td>
+<td>PUSH / PULL</td>
+<td>De server organisatie <em class="rfc2119">MOET</em> het transport autoriseren op basis van het OIN van een valide client certificaat [<cite><a class="bibref" data-link-type="biblio" href="#bib-dk-beveiliging" title="Digikoppeling Beveiligingsstandaarden en voorschriften">DK-beveiliging</a></cite>].</td>
+</tr>
+<tr>
+<td>GB010</td>
+<td>PUSH / PULL</td>
+<td>Indien de server een HTTP request ontvangt van een niet geautoriseerd OIN (in het client certificaat) dan <em class="rfc2119">MOET</em> een HTTP 403 (Forbidden) response naar de client gestuurd worden</td>
+</tr>
+<tr>
+<td>GB011</td>
+<td>PUSH / PULL</td>
+<td>De server moet certificaat-revocatie-lijsten (CRL) gebruiken [<cite><a class="bibref" data-link-type="biblio" href="#bib-pkio-pve" title="Certificate Policy/Programme of Requirements PKIoverheid">PKIO-PvE</a></cite>].</td>
+</tr>
+<tr>
+<td>GB012</td>
+<td>PUSH / PULL</td>
+<td>Het HTTPS transport <em class="rfc2119">MOET</em> over poort 443 plaatsvinden.</td>
+</tr>
+<tr>
+<td>GB019</td>
+<td>PUSH / PULL</td>
+<td>IP whitelisting KAN worden toegepast om toegang tot de PUSH server af te schermen</td>
+</tr>
+<tr>
+<td>GB020</td>
+<td>PUSH / PULL</td>
+<td>Afschermen van de PUSH server KAN door toepassing van Diginetwerk</td>
+</tr>
+<tr>
+<td>GB022</td>
+<td>POLL</td>
+<td>De verzender <em class="rfc2119">MOET</em> het antwoord op een POLL-verzoek beperken tot de metadata van grote bestanden die bestemd zijn voor de organisatie waarvan het OIN is vastgesteld bij de authenticatie van het POLL-verzoek.</td>
+</tr>
+</tbody></table>
+</section><section id="betrouwbaarheid"><div class="header-wrapper"><h3 id="x4-3-betrouwbaarheid"><bdi class="secno">4.3 </bdi>Betrouwbaarheid</h3><a class="self-link" href="#betrouwbaarheid" aria-label="Permalink for Section 4.3"></a></div>
+<p>De noodzaak van betrouwbaarheid is afhankelijk van de context. Indien de
+bestandsoverdracht een melding (bv in combinatie met ebMS2) betreft, is ook
+betrouwbaarheid noodzakelijk. Indien de bestandsoverdracht een bevraging (bv
+in combinatie met WUS) betreft, is dit niet noodzakelijk maar
+hoogstwaarschijnlijk wenselijk.</p>
+<p>Voor de context van meldingen dient de client een retry mechanisme te
+implementeren rekening houdend met eventuele beperkte beschikbaarheid van het
+netwerk en/of de server (service-window).</p>
+<table>
+<thead>
+<tr>
+<th>Referentie</th>
+<th><strong>Type</strong></th>
+<th><strong>Specificatie</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GB013</td>
+<td>Algemeen</td>
+<td>Voor meldingen, zoals bedoeld in de Digikoppeling architectuur, <em class="rfc2119">MOET</em> een retry mechanisme toegepast worden dat rekening houdt met eventuele beperkte beschikbaarheid van het netwerk en/of de server (service-window)  De specificatie van het aantal retries en tijdswindow vormt een situationeel af te spreken gegeven. Dit komt overeen met (afspraken over) de configuratie van ebMS2 implementaties.</td>
+</tr>
+<tr>
+<td>GB014</td>
+<td>Algemeen</td>
+<td>Indien na ontvangst de omvang van het bestand niet overeen komt met de omvang uit het meta-bericht, dan <em class="rfc2119">MOET</em> de bestandsoverdracht als niet-succesvol beschouwd worden (size error).</td>
+</tr>
+<tr>
+<td>GB015</td>
+<td>Algemeen</td>
+<td>Indien na ontvangst de checksum van het bestand niet overeen komt met de checksum uit het meta-bericht, dan <em class="rfc2119">MOET</em> de bestandsoverdracht als niet-succesvol beschouwd worden (checksum error).</td>
+</tr>
+</tbody></table>
+</section></section>
+  <section id="grote-berichten-bijlagen"><div class="header-wrapper"><h2 id="x5-grote-berichten-bijlagen"><bdi class="secno">5. </bdi>Grote berichten bijlagen</h2><a class="self-link" href="#grote-berichten-bijlagen" aria-label="Permalink for Section 5."></a></div>
+<section id="xsd-voor-dk-gb-pull-principe"><div class="header-wrapper"><h3 id="x5-1-xsd-voor-dk-gb-pull-principe"><bdi class="secno">5.1 </bdi>XSD voor DK GB PULL principe</h3><a class="self-link" href="#xsd-voor-dk-gb-pull-principe" aria-label="Permalink for Section 5.1"></a></div>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">"1.0"</span> encoding=<span class="hljs-string">"UTF-8"</span>?&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">xs:schema</span> <span class="hljs-attr">xmlns:xs</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema"</span>
+  <span class="hljs-attr">elementFormDefault</span>=<span class="hljs-string">"qualified"</span>
+  <span class="hljs-attr">xmlns:tns</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2010/10"</span>
+  <span class="hljs-attr">targetNamespace</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2010/10"</span>&gt;</span>
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"digikoppeling-external-data-references"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:external-data-reference"</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+  
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"external-data-reference"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference"</span> <span class="hljs-attr">maxOccurs</span>=<span class="hljs-string">"unbounded"</span>
+                     <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:data-reference"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"profile"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:gb-profile"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"1"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"lifetime"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"creationTime"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:datetimeType"</span>   
+                                <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span>  /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"expirationTime"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:datetimeType"</span>   
+                                <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"content"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"filename"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:NCName"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksum"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:checksumType"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"size"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:unsignedLong"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contentType"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span>/&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"transport"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"location"</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:choice</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"senderUrl"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:urlType"</span> /&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"receiverUrl"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:urlType"</span> /&gt;</span>
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:choice</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contextId"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"optional"</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"gb-profile"</span> <span class="hljs-attr">final</span>=<span class="hljs-string">"restriction"</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"digikoppeling-gb-1.0"</span> /&gt;</span>
+      <span class="hljs-comment">&lt;!--
+        DigiKoppeling GB profiel 1 aanduiding
+      --&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"datetimeType"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:dateTime"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span>
+                      <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> <span class="hljs-attr">fixed</span>=<span class="hljs-string">"xs:dateTime"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksumType"</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:md5String"</span>&gt;</span>
+         <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span>&gt;</span>
+           <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"MD5"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA1"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA256"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA384"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA512"</span> /&gt;</span>          
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+           <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:attribute</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+ <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+    
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"urlType"</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:anyString"</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">fixed</span>=<span class="hljs-string">"xs:anyURI"</span> /&gt;</span>
+     <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"md5String"</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:anyString"</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">xs:pattern</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"[0-9a-fA-F]*"</span> /&gt;</span>            
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+ <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"anyString"</span>&gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>              
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">xs:schema</span>&gt;</span>
+</code></pre>
+</section><section id="xml-voorbeeld-pull-bericht"><div class="header-wrapper"><h3 id="x5-2-xml-voorbeeld-pull-bericht"><bdi class="secno">5.2 </bdi>XML Voorbeeld PULL Bericht</h3><a class="self-link" href="#xml-voorbeeld-pull-bericht" aria-label="Permalink for Section 5.2"></a></div>
+<p>Dit hoofdstuk presenteert een voorbeeld van de metadata van een bestand bij gebruik PULL principe</p>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">"1.0"</span> encoding=<span class="hljs-string">"UTF-8"</span>?&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">tns:digikoppeling-external-data-references</span>
+  <span class="hljs-attr">profile</span>=<span class="hljs-string">"digikoppeling-gb-1.0"</span>
+  <span class="hljs-attr">xmlns:tns</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2010/10"</span>
+  <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
+  <span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2010/10/gb-meta.xsd"</span>&gt;</span> 
+  <span class="hljs-tag">&lt;<span class="hljs-name">tns:data-reference</span> <span class="hljs-attr">contextId</span>=<span class="hljs-string">"12345"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tns:lifetime</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:creationTime</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:dateTime"</span>&gt;</span>2001-12-31T12:00:00Z<span class="hljs-tag">&lt;/<span class="hljs-name">tns:creationTime</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:expirationTime</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:dateTime"</span>&gt;</span>2001-12-31T12:00:00Z<span class="hljs-tag">&lt;/<span class="hljs-name">tns:expirationTime</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tns:lifetime</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tns:content</span> <span class="hljs-attr">contentType</span>=<span class="hljs-string">"application/xml"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:filename</span>&gt;</span>NCName<span class="hljs-tag">&lt;/<span class="hljs-name">tns:filename</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>0123456789abcdef0123456789abcdef<span class="hljs-tag">&lt;/<span class="hljs-name">tns:checksum</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:size</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">tns:size</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tns:content</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tns:transport</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">tns:location</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tns:senderUrl</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:anyURI"</span>&gt;</span>https://any.url/any.name<span class="hljs-tag">&lt;/<span class="hljs-name">tns:senderUrl</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">tns:location</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tns:transport</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tns:data-reference</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">tns:digikoppeling-external-data-references</span>&gt;</span>
+</code></pre>
+</section><section id="xsd-voor-dk-gb-push-principe"><div class="header-wrapper"><h3 id="x5-3-xsd-voor-dk-gb-push-principe"><bdi class="secno">5.3 </bdi>XSD voor DK GB PUSH principe</h3><a class="self-link" href="#xsd-voor-dk-gb-push-principe" aria-label="Permalink for Section 5.3"></a></div>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-tag">&lt;<span class="hljs-name">xs:schema</span> <span class="hljs-attr">xmlns:xs</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema"</span> <span class="hljs-attr">elementFormDefault</span>=<span class="hljs-string">"qualified"</span> <span class="hljs-attr">xmlns:tns</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span> <span class="hljs-attr">targetNamespace</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"digikoppeling-external-data-references-request"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:external-data-reference-request"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"external-data-reference-request"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference-request"</span> <span class="hljs-attr">maxOccurs</span>=<span class="hljs-string">"unbounded"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:data-reference-request"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"profile"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:gb-profile"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference-request"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"1"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"compression"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:compression"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"content"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"filename"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksum"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:checksumType"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"size"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:unsignedLong"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"transport"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"location"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:location"</span> /&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"part"</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span> <span class="hljs-attr">maxOccurs</span>=<span class="hljs-string">"unbounded"</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+                      <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"filename"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksum"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:checksumType"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"size"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:unsignedLong"</span> /&gt;</span>
+                      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contentType"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contextId"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"optional"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"digikoppeling-external-data-references-response"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:external-data-reference-response"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"external-data-reference-response"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference-response"</span> <span class="hljs-attr">maxOccurs</span>=<span class="hljs-string">"unbounded"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:data-reference-response"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"profile"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:gb-profile"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"data-reference-response"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"1"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"compression"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:compression"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"content"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"filename"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksum"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:checksumType"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"size"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:unsignedLong"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"status"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:status"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"reason"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"transport"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"location"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:location"</span> /&gt;</span>
+                  <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"part"</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span> <span class="hljs-attr">maxOccurs</span>=<span class="hljs-string">"unbounded"</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span>&gt;</span>
+                      <span class="hljs-tag">&lt;<span class="hljs-name">xs:sequence</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"filename"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksum"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:checksumType"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"size"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:unsignedLong"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"status"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:status"</span> /&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"reason"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> <span class="hljs-attr">minOccurs</span>=<span class="hljs-string">"0"</span> /&gt;</span>
+                      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+                  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+              <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contentType"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:element</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:sequence</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"contextId"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"optional"</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"location"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:choice</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">xs:element</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"receiverUrl"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"tns:urlType"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:choice</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"gb-profile"</span> <span class="hljs-attr">final</span>=<span class="hljs-string">"restriction"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"digikoppeling-gb-4.0"</span> /&gt;</span>
+      <span class="hljs-comment">&lt;!-- DigiKoppeling GB profiel aanduiding --&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"datetimeType"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:dateTime"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:string"</span> <span class="hljs-attr">fixed</span>=<span class="hljs-string">"xs:dateTime"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksumType"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:checksumString"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"MD5"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA1"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA256"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA384"</span> /&gt;</span>
+              <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"SHA512"</span> /&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">xs:attribute</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"compression"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"NONE"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"ZIP4J"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"urlType"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:anyString"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:attribute</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"type"</span> <span class="hljs-attr">use</span>=<span class="hljs-string">"required"</span> <span class="hljs-attr">fixed</span>=<span class="hljs-string">"xs:anyURI"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:extension</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"checksumString"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"tns:anyString"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">xs:pattern</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"[0-9a-fA-F]*"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"status"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:restriction</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"OK"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"FILE_NOT_FOUND"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"CHECKSUM_TYPE_NOT_SUPPORTED"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"CHECKSUM_ERROR"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"INCORRECT_FILE_SIZE"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"COMPRESSION_NOT_SUPPORTED"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"DECOMPRESSION_ERROR"</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:enumeration</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"UNKNOWN_ERROR"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:restriction</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleType</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">xs:complexType</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"anyString"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">xs:extension</span> <span class="hljs-attr">base</span>=<span class="hljs-string">"xs:string"</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">xs:simpleContent</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">xs:complexType</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">xs:schema</span>&gt;</span>
+</code></pre>
+</section><section id="xml-voorbeeld-push-bericht"><div class="header-wrapper"><h3 id="x5-4-xml-voorbeeld-push-bericht"><bdi class="secno">5.4 </bdi>XML Voorbeeld PUSH Bericht</h3><a class="self-link" href="#xml-voorbeeld-push-bericht" aria-label="Permalink for Section 5.4"></a></div>
+<section id="data-reference-request-bericht-1-push"><div class="header-wrapper"><h4 id="x5-4-1-data-reference-request-bericht-1-push"><bdi class="secno">5.4.1 </bdi>Data-reference-request bericht 1 (PUSH)</h4><a class="self-link" href="#data-reference-request-bericht-1-push" aria-label="Permalink for Section 5.4.1"></a></div>
+<p>Hieronder volgt een voorbeeld van een Grote Berichten data-reference-request bericht voor een PDF bestand genaamd file.pdf met een grootte van 2048MB, die is ge-upload:</p>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-tag">&lt;<span class="hljs-name">gb:digikoppeling-external-data-references-request</span> <span class="hljs-attr">profile</span>=<span class="hljs-string">"digikoppeling-gb-4.0"</span>
+  <span class="hljs-attr">xmlns:gb</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span> 
+  <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span> &gt;</span>
+   <span class="hljs-tag">&lt;<span class="hljs-name">gb:data-reference-request</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:compression</span>&gt;</span>NONE<span class="hljs-tag">&lt;/<span class="hljs-name">gb:compression</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:content</span> <span class="hljs-attr">contentType</span>=<span class="hljs-string">"application/pdf"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>01234567890123456789012345678901<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>2048<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:transport</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:location</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:receiverUrl</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:anyURI"</span>&gt;</span>https://my.host.nl/files/file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:receiverUrl</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:location</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">gb:transport</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">gb:content</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">gb:data-reference-request</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">gb:digikoppeling-external-data-references-request</span>&gt;</span>
+</code></pre>
+</section><section id="data-reference-response-bericht-1-push"><div class="header-wrapper"><h4 id="x5-4-2-data-reference-response-bericht-1-push"><bdi class="secno">5.4.2 </bdi>Data-reference-response bericht 1 (PUSH)</h4><a class="self-link" href="#data-reference-response-bericht-1-push" aria-label="Permalink for Section 5.4.2"></a></div>
+<p>Hieronder volgt een voorbeeld van een Grote Berichten data-reference-response bericht voor de PDF bestand genaamd file.pdf met een grootte van 2048MiB, die is ge-upload en gezipped 
+Waarbij file.pdf niet is gevonden.</p>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-tag">&lt;<span class="hljs-name">gb:digikoppeling-external-data-references-response</span> <span class="hljs-attr">profile</span>=<span class="hljs-string">"digikoppeling-gb-4.0"</span>
+  <span class="hljs-attr">xmlns:gb</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span> 
+  <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span> &gt;</span>                                            
+  <span class="hljs-tag">&lt;<span class="hljs-name">gb:data-reference-response</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:compression</span>&gt;</span>NONE<span class="hljs-tag">&lt;/<span class="hljs-name">gb:compression</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:content</span> <span class="hljs-attr">contentType</span>=<span class="hljs-string">"application/pdf"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>01234567890123456789012345678901<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>2048<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:status</span>&gt;</span>FILE_NOT_FOUND<span class="hljs-tag">&lt;/<span class="hljs-name">gb:status</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:transport</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:location</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:receiverUrl</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:anyURI"</span>&gt;</span>https://my.host.nl/files/file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:receiverUrl</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:location</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">gb:transport</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">gb:content</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">gb:data-reference-response</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">gb:digikoppeling-external-data-references-response</span>&gt;</span>
+</code></pre>
+<p>Alle errors behalve UNKNOWN_ERROR zijn recoverable en hebben geen reason nodig.</p>
+</section><section id="data-reference-request-bericht-2-push"><div class="header-wrapper"><h4 id="x5-4-3-data-reference-request-bericht-2-push"><bdi class="secno">5.4.3 </bdi>Data-reference-request bericht 2 (PUSH)</h4><a class="self-link" href="#data-reference-request-bericht-2-push" aria-label="Permalink for Section 5.4.3"></a></div>
+<p>Hieronder volgt een voorbeeld van een Grote Berichten data-reference-request bericht voor een PDF bestand genaamd <code>file.pdf</code> met een grootte van 2048MiB, die moet worden ge-upload en is gezipped in de volgende 2 zip parts:</p>
+<ul>
+<li>file.pdf.z01 met een grootte van 1024MiB is ge-upload naar <code>https://my.host.nl/files/file.pdf.z01</code></li>
+<li>file.pdf.zip met een grootte van 765MiB is ge-upload naar <code>https://my.host.nl/files/file.pdf.zip</code></li>
+</ul>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-tag">&lt;<span class="hljs-name">gb:digikoppeling-external-data-references-request</span> <span class="hljs-attr">profile</span>=<span class="hljs-string">"digikoppeling-gb-4.0"</span>                                                 
+  <span class="hljs-attr">xmlns:gb</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span> 
+  <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">gb:data-reference-request</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:compression</span>&gt;</span>ZIP4J<span class="hljs-tag">&lt;/<span class="hljs-name">gb:compression</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:content</span> <span class="hljs-attr">contentType</span>=<span class="hljs-string">"application/pdf"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>01234567890123456789012345678901<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>2048<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:transport</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:location</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:receiverUrl</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:anyURI"</span>&gt;</span>https://my.host.nl/files/<span class="hljs-tag">&lt;/<span class="hljs-name">gb:receiverUrl</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:location</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:part</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf.z01<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>12345678901234567890123456789012<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>1024<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:part</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:part</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf.zip<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>23456789012345678901234567890123<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>765<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:part</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">gb:transport</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">gb:content</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">gb:data-reference-request</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">gb:digikoppeling-external-data-references-request</span>&gt;</span>
+</code></pre>
+</section><section id="data-reference-response-bericht-2-push"><div class="header-wrapper"><h4 id="x5-4-4-data-reference-response-bericht-2-push"><bdi class="secno">5.4.4 </bdi>Data-reference-response bericht 2 (PUSH)</h4><a class="self-link" href="#data-reference-response-bericht-2-push" aria-label="Permalink for Section 5.4.4"></a></div>
+<p>Hieronder volgt een voorbeeld van een Grote Berichten data-reference-response bericht voor de PDF bestand genaamd file.pdf met een grootte van 2048MB, die is ge-upload en gezipped in de volgende 2 zip parts:</p>
+<ul>
+<li>file.001.zip met een grootte van 1024MiB is ge-upload naar <code>https://my.host.nl/files/file.001.zip</code></li>
+<li>file.002.zip met een grootte van 765MiB is ge-upload naar <code>https://my.host.nl/files/file.002.zip</code></li>
+</ul>
+<p>Waarbij <code>file.001.zip</code> correct is geupload en <code>file.002.zip</code> niet is gevonden.</p>
+<pre><code class="XML hljs xml" aria-busy="false"><span class="hljs-tag">&lt;<span class="hljs-name">gb:digikoppeling-external-data-references-response</span> <span class="hljs-attr">profile</span>=<span class="hljs-string">"digikoppeling-gb-4.0"</span>                                                 
+  <span class="hljs-attr">xmlns:gb</span>=<span class="hljs-string">"http://www.logius.nl/digikoppeling/gb/2020/09"</span> 
+  <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span> &gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">gb:data-reference-response</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:compression</span>&gt;</span>ZIP4J<span class="hljs-tag">&lt;/<span class="hljs-name">gb:compression</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">gb:content</span> <span class="hljs-attr">contentType</span>=<span class="hljs-string">"application/pdf"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>01234567890123456789012345678901<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>2048<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:status</span>&gt;</span>FILE_NOT_FOUND<span class="hljs-tag">&lt;/<span class="hljs-name">gb:status</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:reason</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">gb:reason</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">gb:transport</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:location</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:receiverUrl</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"xs:anyURI"</span>&gt;</span>https://my.host.nl/files/<span class="hljs-tag">&lt;/<span class="hljs-name">gb:receiverUrl</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:location</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:part</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf.z01<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>12345678901234567890123456789012<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>1024<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:status</span>&gt;</span>OK<span class="hljs-tag">&lt;/<span class="hljs-name">gb:status</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:part</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">gb:part</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:filename</span>&gt;</span>file.pdf.zip<span class="hljs-tag">&lt;/<span class="hljs-name">gb:filename</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:checksum</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"MD5"</span>&gt;</span>23456789012345678901234567890123<span class="hljs-tag">&lt;/<span class="hljs-name">gb:checksum</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:size</span>&gt;</span>765<span class="hljs-tag">&lt;/<span class="hljs-name">gb:size</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">gb:status</span>&gt;</span>FILE_NOT_FOUND<span class="hljs-tag">&lt;/<span class="hljs-name">gb:status</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">gb:part</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">gb:transport</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">gb:content</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">gb:data-reference-response</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">gb:digikoppeling-external-data-references-response</span>&gt;</span>
+</code></pre>
+<p>Alle errors behalve UNKNOWN_ERROR zijn recoverable en hebben geen reason nodig.</p>
+</section></section></section>
+  
+  <section id="tof">
+  <div class="header-wrapper"><h2 id="x6-lijst-met-figuren"><bdi class="secno">6. </bdi>Lijst met figuren</h2><a class="self-link" href="#tof" aria-label="Permalink for Section 6."></a></div><ul class="tof">
+        <li class="tofline">
+    <a class="tocxref" href="#fig-opbouw-documentatie-digikoppeling"><span class="self-link">Figuur <bdi class="figno">1</bdi></span> <span class="fig-title">Opbouw documentatie Digikoppeling</span></a>
+  </li><li class="tofline">
+    <a class="tocxref" href="#fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-zender"><span class="self-link">Figuur <bdi class="figno">2</bdi></span> <span class="fig-title">Uitwisseling groot bestand via Grote Berichten file service van de zender</span></a>
+  </li><li class="tofline">
+    <a class="tocxref" href="#fig-uitwisseling-groot-bestand-via-grote-berichten-file-service-van-de-ontvanger"><span class="self-link">Figuur <bdi class="figno">3</bdi></span> <span class="fig-title">Uitwisseling groot bestand via Grote Berichten file service van de ontvanger</span></a>
+  </li><li class="tofline">
+    <a class="tocxref" href="#fig-uitwisseling-groot-bestand-via-een-poll-service-van-de-verzender"><span class="self-link">Figuur <bdi class="figno">4</bdi></span> <span class="fig-title">Uitwisseling groot bestand via een POLL-service van de verzender</span></a>
+  </li>
+      </ul></section>
+ 
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="a-referenties"><bdi class="secno">A. </bdi>Referenties</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix A."></a></div><section id="normatieve-referenties">
+    <div class="header-wrapper"><h3 id="a-1-normatieve-referenties"><bdi class="secno">A.1 </bdi>Normatieve referenties</h3><a class="self-link" href="#normatieve-referenties" aria-label="Permalink for Appendix A.1"></a></div>
+    <dl class="bibliography"><dt id="bib-dk-beveiliging">[DK-beveiliging]</dt><dd>
+      <a href="https://gitdocumentatie.logius.nl/publicatie/dk/beveilig/"><cite>Digikoppeling Beveiligingsstandaarden en voorschriften</cite></a>.  Logius. URL: <a href="https://gitdocumentatie.logius.nl/publicatie/dk/beveilig/">https://gitdocumentatie.logius.nl/publicatie/dk/beveilig/</a>
+    </dd><dt id="bib-pki-ca">[PKI-CA]</dt><dd>
+      <a href="https://www.logius.nl/domeinen/toegang/aansluiten-als-trust-service-provider"><cite>Aansluiten als Trust Service Provider</cite></a>.  Logius. URL: <a href="https://www.logius.nl/domeinen/toegang/aansluiten-als-trust-service-provider">https://www.logius.nl/domeinen/toegang/aansluiten-als-trust-service-provider</a>
+    </dd><dt id="bib-pkio-cert">[PKIO-Cert]</dt><dd>
+      <a href="https://cert.pkioverheid.nl/"><cite>Overzicht PKIoverheid certificaten</cite></a>.  Logius. URL: <a href="https://cert.pkioverheid.nl/">https://cert.pkioverheid.nl/</a>
+    </dd><dt id="bib-pkio-pve">[PKIO-PvE]</dt><dd>
+      <a href="https://cp.pkioverheid.nl/"><cite>Certificate Policy/Programme of Requirements PKIoverheid</cite></a>.  Logius. URL: <a href="https://cp.pkioverheid.nl/">https://cp.pkioverheid.nl/</a>
+    </dd><dt id="bib-rfc2046">[rfc2046]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2046/"><cite>Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types</cite></a>. N. Freed; N. Borenstein.  IETF. November 1996. Draft Standard. URL: <a href="https://www.rfc-editor.org/info/rfc2046/">https://www.rfc-editor.org/info/rfc2046/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc7230">[rfc7230]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7230.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. R. Fielding, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7230.html">https://httpwg.org/specs/rfc7230.html</a>
+    </dd><dt id="bib-rfc7231">[rfc7231]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7231.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content</cite></a>. R. Fielding, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7231.html">https://httpwg.org/specs/rfc7231.html</a>
+    </dd><dt id="bib-rfc7232">[rfc7232]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7232.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests</cite></a>. R. Fielding, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7232.html">https://httpwg.org/specs/rfc7232.html</a>
+    </dd><dt id="bib-rfc7233">[rfc7233]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7233.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Range Requests</cite></a>. R. Fielding, Ed.; Y. Lafon, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7233.html">https://httpwg.org/specs/rfc7233.html</a>
+    </dd><dt id="bib-rfc7234">[rfc7234]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7234.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Caching</cite></a>. R. Fielding, Ed.; M. Nottingham, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7234.html">https://httpwg.org/specs/rfc7234.html</a>
+    </dd><dt id="bib-rfc7235">[rfc7235]</dt><dd>
+      <a href="https://httpwg.org/specs/rfc7235.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Authentication</cite></a>. R. Fielding, Ed.; J. Reschke, Ed. IETF. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7235.html">https://httpwg.org/specs/rfc7235.html</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd></dl>
+  </section><section id="informatieve-referenties">
+    <div class="header-wrapper"><h3 id="a-2-informatieve-referenties"><bdi class="secno">A.2 </bdi>Informatieve referenties</h3><a class="self-link" href="#informatieve-referenties" aria-label="Permalink for Appendix A.2"></a></div>
+    <dl class="bibliography"><dt id="bib-dk-beheermodel">[DK-Beheermodel]</dt><dd>
+      <a href="https://gitdocumentatie.logius.nl/publicatie/dk/beheer/"><cite>Digikoppeling Beheermodel</cite></a>.  Logius. URL: <a href="https://gitdocumentatie.logius.nl/publicatie/dk/beheer/">https://gitdocumentatie.logius.nl/publicatie/dk/beheer/</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Terug naar boven">↑</abbr></a>
+  </p><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><div class="sidelabel">Logius Standaard - Consultatieversie</div><script src="https://gitdocumentatie.logius.nl/publicatie/respec/fixup.js"></script></body></html>
